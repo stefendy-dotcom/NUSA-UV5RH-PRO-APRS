@@ -8,7 +8,7 @@
 
 Firmware for **Baofeng UV-5RM / UV-5RH Pro, hardware Board V1** (internal code `5RH-501-NRF`, hardware v1.0.4), V2.0.9 family. It is a binary patch on top of REV4H / NUSA TN. All earlier features stay: automatic message ACK, APRS radar, receive time in the APRS List, SmartBeaconing, Mic-E, two themes.
 
-> **Status: TEST.** The new screens, packet reception and distance / bearing were seen working on the author's radio with REV4P, a test build with the same screen and receive code. **The digipeater, the new preamble and the GNSS fixes have only been tested in an emulator that runs the real firmware code.** Reports from the air are very welcome.
+> **Status: TEST.** The new screens, packet reception and distance / bearing were seen working on the author's radio with REV4P, an earlier test build with the same screens and nearly the same receiver. **The digipeater, the new preamble, the GNSS fixes and the handling of signals that break off have only been tested in an emulator that runs the real firmware code.** Reports from the air are very welcome.
 
 ### At a glance, compared with REV4H
 
@@ -101,7 +101,7 @@ All tests run the machine code of the `.dat` file itself in an emulator; Direwol
 
 Firmware untuk **Baofeng UV-5RM / UV-5RH Pro, hardware Board V1** (kode internal `5RH-501-NRF`, hardware v1.0.4), keluarga V2.0.9. Ini patch biner di atas REV4H / NUSA TN. Semua fitur lama tetap ada: ACK pesan otomatis, radar APRS, jam terima di APRS List, SmartBeaconing, Mic-E, dan dua tema.
 
-> **Status: TEST.** Tampilan baru, penerimaan paket, serta jarak dan arah sudah terlihat bekerja di radio pembuat dengan REV4P, build uji dengan kode layar dan penerima yang sama. **Digipeater, preamble baru, dan perbaikan GNSS baru diuji di emulator yang menjalankan kode firmware asli.** Laporan dari udara sangat membantu.
+> **Status: TEST.** Tampilan baru, penerimaan paket, serta jarak dan arah sudah terlihat bekerja di radio pembuat dengan REV4P, build uji sebelumnya dengan layar yang sama dan penerima yang hampir sama. **Digipeater, preamble baru, perbaikan GNSS, dan penanganan sinyal terputus baru diuji di emulator yang menjalankan kode firmware asli.** Laporan dari udara sangat membantu.
 
 ### Ringkasnya, dibanding REV4H
 

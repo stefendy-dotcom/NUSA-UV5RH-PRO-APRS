@@ -82,9 +82,9 @@ REV4R / NUSA TZ is a **TEST** build on top of REV4H / NUSA TN. All earlier featu
 
 ![All screens, Navy and Day (emulator render)](docs/rev4r/rev4r_screens_both_themes.png)
 
-**Status:** the new screens, packet reception and distance / bearing were seen on the author's radio with REV4P (same screen and receive code). The digipeater, the new preamble and the GNSS fixes are **emulator-tested only**. See `REV4R_NOTES.md` for bilingual details, pictures and checksums, and `CHANGELOG_GU_to_TZ_id.md` for the build history (Indonesian).
+**Status:** the new screens, packet reception and distance / bearing were seen on the author's radio with REV4P (same screens, nearly the same receiver). The digipeater, the new preamble, the GNSS fixes and the handling of signals that break off are **emulator-tested only**. See `REV4R_NOTES.md` for bilingual details, pictures and checksums, and `CHANGELOG_GU_to_TZ_id.md` for the build history (Indonesian).
 
-**Indonesia:** REV4R / NUSA TZ adalah build **TEST** di atas REV4H / NUSA TN dengan digipeater yang sekarang benar-benar mengulang paket (`WIDE1-1`, `WIDE2-1`, `WIDE2-2`; nyalakan dengan tekan lama SK2 di halaman menu APRS, selalu OFF setiap radio baru dinyalakan), path beacon lengkap, preamble 0,30 detik, perbaikan GNSS, posisi yang dibulatkan, beberapa paket per bukaan squelch, dan tampilan baru. Tampilan dan penerimaan sudah terlihat di radio pembuat pada REV4P; digipeater, preamble, dan perbaikan GNSS **baru diuji di emulator**. Detail, gambar, dan checksum ada di `REV4R_NOTES.md`.
+**Indonesia:** REV4R / NUSA TZ adalah build **TEST** di atas REV4H / NUSA TN dengan digipeater yang sekarang benar-benar mengulang paket (`WIDE1-1`, `WIDE2-1`, `WIDE2-2`; nyalakan dengan tekan lama SK2 di halaman menu APRS, selalu OFF setiap radio baru dinyalakan), path beacon lengkap, preamble 0,30 detik, perbaikan GNSS, posisi yang dibulatkan, beberapa paket per bukaan squelch, dan tampilan baru. Tampilan dan penerimaan sudah terlihat di radio pembuat pada REV4P; digipeater, preamble, perbaikan GNSS, dan penanganan sinyal terputus **baru diuji di emulator**. Detail, gambar, dan checksum ada di `REV4R_NOTES.md`.
 
 ## Previous Board V1 feature/test release: REV4H / NUSA TN
 
