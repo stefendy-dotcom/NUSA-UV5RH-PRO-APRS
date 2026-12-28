@@ -1,0 +1,42 @@
+name: Publish NUSA TZ REV4R Release
+
+# Manual trigger only: Actions -> "Publish NUSA TZ REV4R Release" -> Run workflow
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify firmware file
+        run: |
+          F=NUSA_UV5RH_BOARDV1_REV4R_GNSS_GU_ONEPAGE_TZ_NUSASTYLE_TEST.dat
+          test -f "$F"
+          test -f REV4R_NOTES.md
+          test "$(stat -c %s "$F")" = "409680"
+          test "$(sha256sum "$F" | awk '{print $1}')" = "d78820930af73d7a565df311dd1336588fb3a5533fdc152500f07f7601cf30b3"
+          for i in rev4r_banner.png rev4r_screens_both_themes.png rev4r_photo_radar.jpg \
+                   rev4r_digipeater_en.png rev4r_digipeater_id.png rev4r_beacon_airtime_en.png rev4r_beacon_airtime_id.png \
+                   rev4r_position_en.png rev4r_position_id.png rev4r_rx_test_cd_en.png rev4r_rx_test_cd_id.png; do
+            test -f "docs/rev4r/$i"
+          done
+
+      - name: Create or update REV4R release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          F=NUSA_UV5RH_BOARDV1_REV4R_GNSS_GU_ONEPAGE_TZ_NUSASTYLE_TEST.dat
+          TITLE="NUSA UV-5RM / UV-5RH Board V1 APRS REV4R / NUSA TZ (TEST)"
+          if gh release view REV4R >/dev/null 2>&1; then
+            echo "Release REV4R exists; updating asset and notes."
+            gh release upload REV4R "$F" --clobber
+            gh release edit REV4R --title "$TITLE" --notes-file REV4R_NOTES.md --latest
+          else
+            gh release create REV4R "$F" --target main --title "$TITLE" --notes-file REV4R_NOTES.md --latest
+          fi
