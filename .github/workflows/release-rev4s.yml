@@ -1,0 +1,42 @@
+name: Publish NUSA UA REV4S Release
+
+# Manual trigger only: Actions -> "Publish NUSA UA REV4S Release" -> Run workflow
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      F1: NUSA_UV5RH_BOARDV1_REV4S_GNSS_GU_ONEPAGE_UA_NUSASTYLE_TEST.dat
+      F2: NUSA_UV5RH_BOARDV2_REV4S_GNSS_GU_ONEPAGE_UA2_NUSASTYLE_TEST.dat
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify firmware files
+        run: |
+          test -f REV4S_NOTES.md
+          test "$(stat -c %s "$F1")" = "409680"
+          test "$(stat -c %s "$F2")" = "409680"
+          test "$(sha256sum "$F1" | awk '{print $1}')" = "368ddb74f0ed672f66b1bb42dadd264a1ea7baff0c0399161c76bda308d2f64c"
+          test "$(sha256sum "$F2" | awk '{print $1}')" = "6d7198d6367439357a12ab1238e0edcfa3045e58a6cc0fdae26f483992798d2b"
+          for i in rev4s_banner.png rev4s_symbol_picker_en.png rev4s_symbol_picker_id.png; do
+            test -f "docs/rev4s/$i"
+          done
+
+      - name: Create or update REV4S release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="NUSA UV-5RM / UV-5RH APRS REV4S / NUSA UA for Board V1 and Board V2 (TEST)"
+          if gh release view REV4S >/dev/null 2>&1; then
+            echo "Release REV4S exists; updating assets and notes."
+            gh release upload REV4S "$F1" "$F2" --clobber
+            gh release edit REV4S --title "$TITLE" --notes-file REV4S_NOTES.md --latest
+          else
+            gh release create REV4S "$F1" "$F2" --target main --title "$TITLE" --notes-file REV4S_NOTES.md --latest
+          fi
