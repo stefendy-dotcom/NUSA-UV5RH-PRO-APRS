@@ -63,7 +63,7 @@ On the author's radio, with the digipeater on and the GPS still searching:
 
 <img src="https://raw.githubusercontent.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/main/docs/rev4w/rev4w_photo_radio.jpg" width="760" alt="The D in the top bar and the new GPS page on the radio (photo)">
 
-> **Status: TEST.** **Seen working on the author's radios:** REV4W runs on **Board V1 and Board V2**; the "D" and the new GPS page were confirmed on Board V1. TLE upload over the cable and the Satellite menu were confirmed on Board V1 with REV4V, the build just before this one. **Not yet confirmed on a radio:** a real satellite contact (reception, Doppler and transmitting were checked in an emulator only) and the GPS page with a fix. Reports are very welcome.
+> **Status: TEST.** **Seen working on the author's radios:** REV4W runs on **Board V1 and Board V2**; the "D" and the new GPS page were confirmed on Board V1, and the **LCD backlight is normal on Board V2** with the Board V2 file. TLE upload over the cable and the Satellite menu were confirmed on Board V1 with REV4V, the build just before this one. **Not yet confirmed on a radio:** a real satellite contact (reception, Doppler and transmitting were checked in an emulator only) and the GPS page with a fix. Reports are very welcome.
 
 ### Good to know
 
@@ -157,7 +157,7 @@ Di radio pembuat, dengan digipeater aktif dan GPS masih mencari satelit:
 
 <img src="https://raw.githubusercontent.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/main/docs/rev4w/rev4w_photo_radio.jpg" width="760" alt="Tanda D di bar atas dan halaman GPS baru di radio (foto)">
 
-> **Status: TEST.** **Sudah terlihat bekerja di radio pembuat:** REV4W berjalan di **Board V1 dan Board V2**; tanda "D" dan halaman GPS baru sudah dikonfirmasi di Board V1. Upload TLE lewat kabel dan menu Satellite sudah dikonfirmasi di Board V1 dengan REV4V, build tepat sebelum ini. **Belum dikonfirmasi di radio:** kontak satelit sungguhan (penerimaan, Doppler, dan pancaran baru diperiksa di emulator) dan halaman GPS saat sudah fix. Laporan sangat membantu.
+> **Status: TEST.** **Sudah terlihat bekerja di radio pembuat:** REV4W berjalan di **Board V1 dan Board V2**; tanda "D" dan halaman GPS baru sudah dikonfirmasi di Board V1, dan **backlight LCD sudah normal di Board V2** dengan file Board V2. Upload TLE lewat kabel dan menu Satellite sudah dikonfirmasi di Board V1 dengan REV4V, build tepat sebelum ini. **Belum dikonfirmasi di radio:** kontak satelit sungguhan (penerimaan, Doppler, dan pancaran baru diperiksa di emulator) dan halaman GPS saat sudah fix. Laporan sangat membantu.
 
 ### Perlu diketahui
 
@@ -260,7 +260,7 @@ On a Board V2 radio the Board V1 file works with the LCD backlight reversed: on 
 
 **Which board do I have?** Look at the software version the radio came with, before flashing anything else: factory firmware `v1_...` drives the backlight the Board V1 way, `v2_...` the Board V2 way. If the backlight is reversed after flashing, you have the file for the other board: flash the other one.
 
-> **Status: TEST.** The symbol problem and the reversed backlight were found on the author's radios with REV4R, the letter problem after that. All three fixes have so far been tested only in an emulator that runs the real firmware code. Reports are very welcome, above all from Board V2.
+> **Status: TEST.** The symbol problem and the reversed backlight were found on the author's radios with REV4R, the letter problem after that. All three fixes have so far been tested only in an emulator that runs the real firmware code. Reports are very welcome, above all from Board V2. *Update, 1 January 2027: the backlight is now confirmed normal on a Board V2 radio, with REV4W.*
 
 ### Install
 
@@ -308,7 +308,7 @@ Di radio Board V2, file Board V1 bisa jalan tetapi backlight LCD-nya terbalik: m
 
 **Board saya yang mana?** Lihat versi software bawaan radio sebelum di-flash apa pun: firmware pabrik `v1_...` mengatur backlight dengan cara Board V1, `v2_...` dengan cara Board V2. Kalau backlight terbalik setelah flash, berarti filenya untuk board yang lain: flash file satunya.
 
-> **Status: TEST.** Masalah simbol dan backlight terbalik ditemukan di radio pembuat dengan REV4R, lalu menyusul masalah huruf. Ketiga perbaikannya baru diuji di emulator yang menjalankan kode firmware asli. Laporan sangat membantu, terutama dari Board V2.
+> **Status: TEST.** Masalah simbol dan backlight terbalik ditemukan di radio pembuat dengan REV4R, lalu menyusul masalah huruf. Ketiga perbaikannya baru diuji di emulator yang menjalankan kode firmware asli. Laporan sangat membantu, terutama dari Board V2. *Tambahan, 1 Januari 2027: backlight sudah dikonfirmasi normal di radio Board V2, dengan REV4W.*
 
 ### Pemasangan
 

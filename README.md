@@ -16,8 +16,8 @@ Custom APRS firmware project for **Baofeng UV-5RM / UV-5RH Board V1 and tested B
 | **UV-5RM / UV-5RH Board V1** | **REV4G / NUSA TM** *(TEST)* | Older feature/test release (radar screen opens on a radio; rest not yet radio-tested): **APRS radar screen**, boot-picture colour fix, Fixed Beacon fix, plus everything from REV4D and REV3Z |
 | **UV-5RM / UV-5RH Board V1** | **REV4D / NUSA TJ** *(TEST)* | Older feature/test release (not yet tested on a radio): **receive time in the APRS List**, two screen themes (Navy / Day), demodulator for de-emphasised audio; includes everything from REV3Z; boot picture is black and white (fixed in REV4G) |
 | **UV-5RM / UV-5RH Board V1** | **REV3Z / NUSA GS** *(TEST)* | Oldest feature/test release (ACK field-confirmed): new AX.25 modem (bit-correction, FX.25 RX), iGate third-party unwrap, **automatic APRS message ACK** |
-| **UV-5RM / UV-5RH Board V2** | **REV4W / NUSA UE2** *(TEST)* | Latest feature/test file for Board V2: same as REV4W for Board V1, with the Board V2 backlight. **Runs on the author's Board V2 radio**; no satellite contact yet |
-| **UV-5RM / UV-5RH Board V2** | **REV4T / NUSA UB2** *(TEST)* | Feature/test file made for Board V2: same as REV4T for Board V1, with the factory V2.0.9 backlight code (REV4R ran on a Board V2 radio with only the backlight reversed; this fix is emulator-tested only) |
+| **UV-5RM / UV-5RH Board V2** | **REV4W / NUSA UE2** *(TEST)* | Latest feature/test file for Board V2: same as REV4W for Board V1, with the Board V2 backlight. **Runs on the author's Board V2 radio, backlight normal**; no satellite contact yet |
+| **UV-5RM / UV-5RH Board V2** | **REV4T / NUSA UB2** *(TEST)* | Feature/test file made for Board V2: same as REV4T for Board V1, with the factory V2.0.9 backlight code (REV4R ran on a Board V2 radio with only the backlight reversed; the backlight fix is confirmed on a Board V2 radio with REV4W) |
 | **UV-5RM / UV-5RH Board V2** | **REV2K** | Current known-working choice for Board V2 based on field testing |
 
 > **Important:** “Board V1 / Board V2” means the **hardware board revision**. This is different from the **V2.0.9 firmware family** name.
@@ -40,8 +40,8 @@ Custom APRS firmware project for **Baofeng UV-5RM / UV-5RH Board V1 and tested B
 | **UV-5RM / UV-5RH Board V1** | **REV4G / NUSA TM** *(TEST)* | Rilis fitur/uji lama (layar radar sudah terbuka di radio; sisanya belum diuji di radio): **layar radar APRS**, perbaikan warna gambar boot, perbaikan Fixed Beacon, plus semua fitur REV4D dan REV3Z |
 | **UV-5RM / UV-5RH Board V1** | **REV4D / NUSA TJ** *(TEST)* | Rilis fitur/uji lama (belum diuji di radio): **jam penerimaan di APRS List**, dua tema layar (Navy / Day), demodulator untuk audio de-emphasis; mencakup semua fitur REV3Z; gambar boot hitam-putih (diperbaiki di REV4G) |
 | **UV-5RM / UV-5RH Board V1** | **REV3Z / NUSA GS** *(TEST)* | Rilis fitur/uji tertua (ACK terbukti di radio): modem AX.25 baru (koreksi bit, FX.25 RX), pembongkaran third-party iGate, **ACK pesan APRS otomatis** |
-| **UV-5RM / UV-5RH Board V2** | **REV4W / NUSA UE2** *(TEST)* | File fitur/uji terbaru untuk Board V2: sama dengan REV4W untuk Board V1, dengan backlight Board V2. **Sudah berjalan di radio Board V2 pembuat**; kontak satelit belum dicoba |
-| **UV-5RM / UV-5RH Board V2** | **REV4T / NUSA UB2** *(TEST)* | File fitur/uji yang dibuat untuk Board V2: sama dengan REV4T untuk Board V1, dengan kode backlight pabrik V2.0.9 (REV4R jalan di radio Board V2 dengan kendala backlight terbalik saja; perbaikan ini baru diuji di emulator) |
+| **UV-5RM / UV-5RH Board V2** | **REV4W / NUSA UE2** *(TEST)* | File fitur/uji terbaru untuk Board V2: sama dengan REV4W untuk Board V1, dengan backlight Board V2. **Sudah berjalan di radio Board V2 pembuat, backlight normal**; kontak satelit belum dicoba |
+| **UV-5RM / UV-5RH Board V2** | **REV4T / NUSA UB2** *(TEST)* | File fitur/uji yang dibuat untuk Board V2: sama dengan REV4T untuk Board V1, dengan kode backlight pabrik V2.0.9 (REV4R jalan di radio Board V2 dengan kendala backlight terbalik saja; perbaikan backlight ini sudah dikonfirmasi di radio Board V2 dengan REV4W) |
 | **UV-5RM / UV-5RH Board V2** | **REV2K** | Pilihan yang saat ini diketahui bekerja pada Board V2 berdasarkan pengujian lapangan |
 
 > **Penting:** “Board V1 / Board V2” adalah **revisi hardware/PCB**, bukan nama keluarga firmware **V2.0.9**.
@@ -104,9 +104,9 @@ REV4W is a **TEST** build on top of REV4T / NUSA UB. All earlier features stay. 
 
 ![The D in the top bar and the GPS page on the radio (photo)](docs/rev4w/rev4w_photo_radio.jpg)
 
-**Status:** REV4W runs on the author's Board V1 and Board V2 radios. The GPS page and the "D" were confirmed on Board V1 (photo above), TLE upload and the Satellite menu on Board V1 with REV4V, the build just before this one. A real satellite contact is **not yet confirmed on a radio**. See `REV4W_NOTES.md` for bilingual details, keys, frequencies and checksums, and `CHANGELOG_GU_to_UE_id.md` for the build history (Indonesian).
+**Status:** REV4W runs on the author's Board V1 and Board V2 radios, and the LCD backlight is normal on Board V2. The GPS page and the "D" were confirmed on Board V1 (photo above), TLE upload and the Satellite menu on Board V1 with REV4V, the build just before this one. A real satellite contact is **not yet confirmed on a radio**. See `REV4W_NOTES.md` for bilingual details, keys, frequencies and checksums, and `CHANGELOG_GU_to_UE_id.md` for the build history (Indonesian).
 
-**Indonesia:** REV4W adalah build **TEST** di atas REV4T / NUSA UB, semua fitur lama tetap ada. Menu > Satellite menampilkan lintasan 24 jam ke depan; layar pelacakan menunjukkan azimuth, elevasi, peta langit, dan hitung mundur, serta mengoreksi Doppler terima dan pancar. TLE baru diisi lewat `NUSA_TLE_Upload.html` di Chrome atau Edge dengan kabel program. Tekan lama tombol merah untuk posisi dan satelit dalam satu halaman, dan huruf "D" di bar atas berarti digipeater sedang bekerja. REV4W sudah berjalan di radio Board V1 dan Board V2 pembuat. Halaman GPS dan tanda "D" sudah terbukti di Board V1, begitu juga upload TLE dan menu Satellite (dengan REV4V); kontak satelit sungguhan **belum dikonfirmasi di radio**. Detail ada di `REV4W_NOTES.md`.
+**Indonesia:** REV4W adalah build **TEST** di atas REV4T / NUSA UB, semua fitur lama tetap ada. Menu > Satellite menampilkan lintasan 24 jam ke depan; layar pelacakan menunjukkan azimuth, elevasi, peta langit, dan hitung mundur, serta mengoreksi Doppler terima dan pancar. TLE baru diisi lewat `NUSA_TLE_Upload.html` di Chrome atau Edge dengan kabel program. Tekan lama tombol merah untuk posisi dan satelit dalam satu halaman, dan huruf "D" di bar atas berarti digipeater sedang bekerja. REV4W sudah berjalan di radio Board V1 dan Board V2 pembuat, dan backlight LCD di Board V2 normal. Halaman GPS dan tanda "D" sudah terbukti di Board V1, begitu juga upload TLE dan menu Satellite (dengan REV4V); kontak satelit sungguhan **belum dikonfirmasi di radio**. Detail ada di `REV4W_NOTES.md`.
 
 ## Previous feature/test release for Board V1 and Board V2: REV4T / NUSA UB
 
@@ -123,7 +123,7 @@ Since REV4S:
 
 ![Picking a symbol, before and now (emulator render)](docs/rev4s/rev4s_symbol_picker_en.png)
 
-**Status:** the problems were found on the author's radios; the fixes are **emulator-tested only** so far. See `REV4T_NOTES.md` for bilingual details and checksums, and `CHANGELOG_GU_to_UB_id.md` for the build history (Indonesian).
+**Status:** the problems were found on the author's radios; the fixes were **emulator-tested only** at release; the Board V2 backlight has since been confirmed on a radio with REV4W. See `REV4T_NOTES.md` for bilingual details and checksums, and `CHANGELOG_GU_to_UB_id.md` for the build history (Indonesian).
 
 **Indonesia:** REV4T adalah build **TEST** di atas REV4S / NUSA UA dan REV4R / NUSA TZ, semua fitur lama tetap ada. Filenya menggantikan file REV4S di rilis yang sama. Di tema Day, huruf yang sedang dipilih sekarang kuning di dalam kotak gelapnya, jadi terbaca di semua layar ketik. Sejak REV4S: saat mengetik, simbol yang dipilih sekarang tampil sebagai kotak terang dengan simbol gelap, jadi terlihat jelas (tekan **1** di layar ketik, geser dengan **UP / DOWN**, lalu **Confirm**). Tersedia juga file terpisah untuk **Board V2** dengan kode backlight pabrik V2.0.9. Semua perbaikan ini **baru diuji di emulator**. Detail dan checksum ada di `REV4T_NOTES.md`.
 
