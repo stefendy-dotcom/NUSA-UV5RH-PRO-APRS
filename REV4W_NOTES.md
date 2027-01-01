@@ -59,7 +59,7 @@ You can add other low-orbit satellites on the same page, 31 in total.
 - Hold the red key again for the radar, as before. Date and time are still in Menu > GNSS > GPS Info.
 - **"D" in the top bar** means the digipeater is working: DIGI ON and APRS Ctrl ON.
 
-On the author's radio, with the digipeater on and the GPS still searching indoors:
+On the author's radio, with the digipeater on and the GPS still searching:
 
 <img src="https://raw.githubusercontent.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/main/docs/rev4w/rev4w_photo_radio.jpg" width="760" alt="The D in the top bar and the new GPS page on the radio (photo)">
 
@@ -153,7 +153,7 @@ Satelit orbit rendah lain bisa ditambahkan di halaman yang sama, total 31.
 - Tekan lama tombol merah sekali lagi untuk radar, seperti biasa. Tanggal dan jam tetap ada di Menu > GNSS > GPS Info.
 - **"D" di bar atas** berarti digipeater sedang bekerja: DIGI ON dan APRS Ctrl ON.
 
-Di radio pembuat, dengan digipeater aktif dan GPS masih mencari di dalam ruangan:
+Di radio pembuat, dengan digipeater aktif dan GPS masih mencari satelit:
 
 <img src="https://raw.githubusercontent.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/main/docs/rev4w/rev4w_photo_radio.jpg" width="760" alt="Tanda D di bar atas dan halaman GPS baru di radio (foto)">
 
