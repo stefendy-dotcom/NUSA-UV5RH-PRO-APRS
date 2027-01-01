@@ -2,6 +2,33 @@
 
 [![REV4W / NUSA UE, latest test release for Board V1 and Board V2](docs/rev4w/rev4w_banner.png)](https://github.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/releases/tag/REV4W)
 
+[![Total downloads](https://img.shields.io/github/downloads/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/total?style=for-the-badge&label=total%20downloads&color=2ea043)](https://github.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/releases)
+[![Latest release downloads](https://img.shields.io/github/downloads/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/latest/total?style=for-the-badge&label=latest%20release&color=f5b742)](https://github.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/releases/latest)
+[![Latest version](https://img.shields.io/github/v/release/stefendy-dotcom/NUSA-UV5RH-PRO-APRS?style=for-the-badge&label=version&color=10456b)](https://github.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/releases/latest)
+
+<details>
+<summary><b>Downloads per release / Unduhan per rilis</b></summary>
+
+| Release | Downloads |
+|---|---|
+| [REV4W](https://github.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/releases/tag/REV4W) | ![REV4W downloads](https://img.shields.io/github/downloads/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/REV4W/total?label=downloads) |
+| [REV4S (REV4T files)](https://github.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/releases/tag/REV4S) | ![REV4S downloads](https://img.shields.io/github/downloads/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/REV4S/total?label=downloads) |
+| [REV4R](https://github.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/releases/tag/REV4R) | ![REV4R downloads](https://img.shields.io/github/downloads/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/REV4R/total?label=downloads) |
+| [REV4H](https://github.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/releases/tag/REV4H) | ![REV4H downloads](https://img.shields.io/github/downloads/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/REV4H/total?label=downloads) |
+| [REV4G](https://github.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/releases/tag/REV4G) | ![REV4G downloads](https://img.shields.io/github/downloads/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/REV4G/total?label=downloads) |
+| [REV4D](https://github.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/releases/tag/REV4D) | ![REV4D downloads](https://img.shields.io/github/downloads/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/REV4D/total?label=downloads) |
+| [REV3Z](https://github.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/releases/tag/REV3Z) | ![REV3Z downloads](https://img.shields.io/github/downloads/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/REV3Z/total?label=downloads) |
+| [REV3B CLEAN](https://github.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/releases/tag/REV3B) | ![REV3B downloads](https://img.shields.io/github/downloads/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/REV3B/total?label=downloads) |
+| [REV2V](https://github.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/releases/tag/REV2V) | ![REV2V downloads](https://img.shields.io/github/downloads/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/REV2V/total?label=downloads) |
+| [REV2R](https://github.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/releases/tag/REV2R) | ![REV2R downloads](https://img.shields.io/github/downloads/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/REV2R/total?label=downloads) |
+| [REV2K (Board V2)](https://github.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/releases/tag/REV2K) | ![REV2K downloads](https://img.shields.io/github/downloads/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/REV2K/total?label=downloads) |
+
+The counters update by themselves. They count files downloaded from the Releases page only, not "Download ZIP" or files opened from the code list.
+
+Angkanya berubah sendiri. Yang dihitung hanya file yang diunduh dari halaman Releases, bukan "Download ZIP" atau file yang dibuka dari daftar kode.
+
+</details>
+
 Custom APRS firmware project for **Baofeng UV-5RM / UV-5RH Board V1 and tested Board V2 variants** using the **V2.0.9 firmware family**. Select the firmware by hardware board revision below.
 
 ## Hardware board compatibility — read before flashing

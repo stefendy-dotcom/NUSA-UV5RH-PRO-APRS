@@ -36,7 +36,12 @@ jobs:
         run: |
           TITLE="NUSA UV-5RM / UV-5RH APRS REV4W / NUSA UE for Board V1 and Board V2 (TEST)"
           if gh release view REV4W >/dev/null 2>&1; then
-            gh release upload REV4W "$F1" "$F2" "$H" --clobber
+            # Replacing a file resets its download counter, so upload only what is missing or changed
+            for f in "$F1" "$F2" "$H"; do
+              have="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/REV4W" --jq ".assets[] | select(.name == \"$f\") | .digest")"
+              want="sha256:$(sha256sum "$f" | awk '{print $1}')"
+              if [ "$have" != "$want" ]; then gh release upload REV4W "$f" --clobber; else echo "unchanged: $f"; fi
+            done
             gh release edit REV4W --title "$TITLE" --notes-file REV4W_NOTES.md --latest
           else
             gh release create REV4W "$F1" "$F2" "$H" --title "$TITLE" --notes-file REV4W_NOTES.md --latest
