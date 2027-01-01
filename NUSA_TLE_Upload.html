@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>NUSA UV-5RH: Upload TLE Satelit</title>
+<style>
+:root{--bg:#06131f;--card:#0b1f31;--line:#1d3d57;--tx:#eaf1f6;--dim:#9db2c2;--gold:#f6ba39;--cy:#39caee;--ok:#35d186;--bad:#ff6b76;--in:#071827}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+h1{font-size:24px;line-height:1.25;margin:0}
+h2{font-size:17px;margin:0 0 10px}
+p{margin:0 0 10px}
+.sub{color:var(--dim);margin:4px 0 16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 14px}
+button{font:inherit;font-weight:600;color:var(--tx);background:#12324b;border:1px solid #2b5878;border-radius:8px;padding:9px 14px;min-height:42px;cursor:pointer}
+button:hover:not(:disabled){background:#184060}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+button.go{background:var(--gold);border-color:var(--gold);color:#1b1300}
+button.go:hover:not(:disabled){background:#ffc95a}
+button.s{padding:4px 10px;min-height:34px;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,textarea{font:inherit;color:var(--tx);background:var(--in);border:1px solid #2b5878;border-radius:8px;padding:8px 10px;width:100%}
+textarea{min-height:110px;font:13px/1.4 ui-monospace,Consolas,monospace}
+label{display:block;font-size:14px;color:var(--dim)}
+.f{flex:1 1 130px}
+.st{margin-top:10px;min-height:24px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.dim{color:var(--dim)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+th{font-weight:600;color:var(--dim);text-align:left;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-variant-numeric:tabular-nums}
+details{margin-top:12px}summary{cursor:pointer;color:var(--cy)}
+details>div{margin-top:10px}
+progress{width:100%;height:12px;accent-color:var(--gold);margin-top:10px}
+ol{margin:0;padding-left:20px}li{margin:3px 0}
+.chk{display:flex;gap:8px;align-items:center;color:var(--tx);font-size:15px}.chk input{width:18px;height:18px}
+@media(max-width:520px){h1{font-size:20px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><h1 data-t="title"></h1></div><button class="s" id="lang">English</button></header>
+<p class="sub" data-t="sub"></p>
+
+<section>
+<h2 data-t="h1"></h2>
+<div class="row"><button id="fetch" data-t="fetch"></button><button id="pick" data-t="pick"></button><input type="file" id="file" accept=".txt,.tle,text/plain" hidden></div>
+<div class="st" id="st1" role="status"></div>
+<details><summary data-t="more1"></summary><div>
+<label><span data-t="url"></span><input id="url" value="https://aprsid.com/amsat.txt" spellcheck="false"></label>
+<label style="margin-top:10px"><span data-t="paste"></span><textarea id="txt" spellcheck="false"></textarea></label>
+<div class="row" style="margin-top:8px"><button class="s" id="use" data-t="use"></button></div></div></details>
+</section>
+
+<section>
+<h2 data-t="h2"></h2>
+<div class="tw"><table><thead><tr><th data-t="c1"></th><th data-t="c2"></th><th data-t="c3"></th><th data-t="c4"></th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<details><summary data-t="add"></summary><div>
+<div class="row"><label class="f"><span data-t="a1"></span><input id="aname" list="names" autocomplete="off"></label><label class="f"><span data-t="a2"></span><input id="alab" maxlength="7"></label></div><datalist id="names"></datalist>
+<div class="row" style="margin-top:8px"><label class="f"><span data-t="a3"></span><input id="arx" inputmode="decimal" placeholder="436.795"></label><label class="f"><span data-t="a4"></span><input id="atx" inputmode="decimal" placeholder="145.850"></label><label class="f"><span data-t="a5"></span><input id="att" inputmode="decimal" placeholder="67.0"></label></div>
+<div class="row" style="margin-top:10px"><button class="s" id="addb" data-t="addb"></button><button class="s" id="reset" data-t="reset"></button><span id="st2" role="status"></span></div></div></details>
+</section>
+
+<section>
+<h2 data-t="h3"></h2>
+<p class="dim" data-t="p3"></p>
+<div class="row"><label class="f"><span data-t="lat"></span><input id="lat" inputmode="decimal" placeholder="-2.5333"></label><label class="f"><span data-t="lon"></span><input id="lon" inputmode="decimal" placeholder="140.7000"></label><button id="geo" data-t="geo"></button></div>
+<div class="st bad" id="st3" role="status"></div>
+</section>
+
+<section>
+<h2 data-t="h4"></h2>
+<ol class="dim"><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol>
+<label class="chk" style="margin:12px 0"><input type="checkbox" id="clk" checked><span data-t="clk"></span></label>
+<div class="row"><button id="con" data-t="con"></button><button class="go" id="up" data-t="up" disabled></button></div>
+<progress id="pg" max="1" value="0" hidden></progress>
+<div class="st" id="st4" role="status"></div>
+</section>
+<p class="dim" data-t="foot"></p>
+</main>
+<script>
+/* ===== inti: TLE -> tabel radio -> paket kabel (dites terhadap firmware asli) ===== */
+const NSAT=(()=>{
+  const D2=86400000, J2000=Date.UTC(2000,0,1), NONE=0x7fffffff;
+  const ckOk=l=>{let s=0;for(const c of l.slice(0,68))s+=c>='0'&&c<='9'?+c:c==='-'?1:0;return s%10===+l[68];};
+  function parseTLE(txt){                                     // Map nomor katalog -> {name,l1,l2,epoch}
+    const L=txt.split(/\r?\n/).map(x=>x.trimEnd()),o=new Map();
+    for(let i=0;i+1<L.length;i++){const a=L[i],b=L[i+1];
+      if(/^\d+$/.test(a.slice(2,7).trim())&&a.startsWith('1 ')&&b.startsWith('2 ')&&a.length>=69&&b.length>=69&&a.slice(2,7)===b.slice(2,7)&&ckOk(a)&&ckOk(b)){
+        const p=i>0?L[i-1]:'';const n=p&&!/^[12] /.test(p)?p.replace(/^0 /,'').trim():a.slice(2,7);
+        o.set(+a.slice(2,7),{name:n,l1:a,l2:b,epoch:epoch(a)});}}
+    return o;}
+  function epoch(a){let y=+a.slice(18,20);y+=y<57?2000:1900;return (Date.UTC(y,0,1)-J2000)/D2+parseFloat(a.slice(20,32))-1;}   // hari sejak 1-1-2000 UTC
+  const ex=s=>{const d=s.slice(1,6).trim();return Number((s[0]==='-'?'-':'')+'0.'+(d||'0')+'e'+(s.slice(6,8).trim()||'0'));};
+  function elements(a,b){const r=Math.PI/180,f=(i,j)=>parseFloat(b.slice(i,j));
+    return [epoch(a),f(8,16)*r,f(17,25)*r,Number('0.'+b.slice(26,33).replace(/ /g,'0')),f(34,42)*r,f(43,51)*r,f(52,63)*2*Math.PI/1440,ex(a.slice(53,61))];}
+  const bcd=t=>t?parseInt(String(Math.round(t*10)),16):0;
+  function crc32(u){let c=~0;for(const b of u){c^=b;for(let i=0;i<8;i++)c=(c>>>1)^(0xedb88320&-(c&1));}return ~c>>>0;}
+  function buildTable(sats,tle,pos){                          // sats: [{name,cat,modes:[{t:'V',rx,tx,rt,tt}]}]
+    const use=sats.filter(s=>tle.has(s.cat)).slice(0,31);if(!use.length)throw new Error('kosong');
+    const u=new Uint8Array(32+128*use.length),v=new DataView(u.buffer);let st=0;
+    use.forEach((s,i)=>{const o=32+128*i,t=tle.get(s.cat),e=elements(t.l1,t.l2);st=Math.max(st,Math.floor(e[0]));
+      if(e[6]<2*Math.PI/225)throw new Error(s.name+': orbit terlalu tinggi (periode > 225 menit)');
+      for(let k=0;k<8&&k<s.name.length;k++)u[o+k]=s.name.charCodeAt(k)&127;
+      v.setUint32(o+8,s.cat,true);u[o+12]=Math.min(3,s.modes.length);e.forEach((x,k)=>v.setFloat64(o+16+8*k,x,true));
+      s.modes.slice(0,3).forEach((m,k)=>{const q=o+80+16*k;u[q]=m.t.charCodeAt(0);v.setUint32(q+4,Math.round(m.rx*1e5),true);v.setUint32(q+8,Math.round((m.tx||0)*1e5),true);v.setUint16(q+12,bcd(m.rt),true);v.setUint16(q+14,bcd(m.tt),true);});});
+    u.set([0x4e,0x53,0x54,0x31]);v.setUint16(4,1,true);v.setUint16(6,use.length,true);v.setUint32(8,crc32(u.subarray(32)),true);v.setUint32(12,st,true);
+    v.setInt32(16,pos?Math.round(pos.lat*1e6):NONE,true);v.setInt32(20,pos?Math.round(pos.lon*1e6):NONE,true);return u;}
+  function packet(c,body=[]){const p=[0x4e,0x53,0x41,0x54,c.charCodeAt(0),...body];p.push(p.reduce((a,b)=>a^b,0));return Uint8Array.from(p);}
+  function dataPackets(t,n=128){const o=[];for(let i=0;i<t.length;i+=n){const d=t.subarray(i,i+n);o.push(packet('D',[i&255,i>>8,d.length,...d]));}return o;}
+  /* kabel: radio menyalakan port-nya bila jalur data rendah 0,3-2,9 ms. Pola CPS pabrik: 12 x 00 + 4 x FF, di sini diulang 40 x (55 ms) */
+  const WAKE=Uint8Array.from({length:640},(_,i)=>i%16<12?0:255),OPEN=Uint8Array.from('NSATLINK',x=>x.charCodeAt(0)),OLD=OPEN[7]^0x41;
+  const le32=x=>[x&255,x>>>8&255,x>>>16&255,x>>>24&255];
+  const timePacket=ms=>packet('T',le32(Math.round((ms-J2000)/1000)));
+  function parseReply(b){                                     // cari balasan utuh dalam deretan byte
+    for(let i=0;i+5<=b.length;i++)if(b[i]===0x4e&&b[i+1]===0x53){const n=b[i+3];if(i+n+5>b.length)return null;let x=0;for(let k=i;k<i+n+5;k++)x^=b[k];
+      if(x===0)return {c:String.fromCharCode(b[i+2]),d:Uint8Array.from(b.slice(i+4,i+4+n)),end:i+n+5};}
+    return null;}
+  function info(d){const v=new DataView(d.buffer,d.byteOffset);const f=v.getUint32(4,true);return {n:f&0xffff,uploaded:!!(f>>16),date:new Date(J2000+v.getUint32(8,true)*D2),time:v.getUint32(16,true)?new Date(J2000+v.getUint32(16,true)*1000):null,lat:v.getInt32(20,true)===NONE?null:v.getInt32(20,true)/1e6,lon:v.getInt32(24,true)===NONE?null:v.getInt32(24,true)/1e6};}
+  const DEF=[{name:'IO-86',cat:40931,modes:[{t:'V',rx:435.88,tx:145.88,tt:88.5},{t:'A',rx:145.825}]},{name:'ISS',cat:25544,modes:[{t:'V',rx:437.8,tx:145.99,tt:67},{t:'A',rx:145.825},{t:'S',rx:145.8}]},
+    {name:'SO-50',cat:27607,modes:[{t:'V',rx:436.795,tx:145.85,tt:67},{t:'T',rx:436.795,tx:145.85,tt:74.4}]},{name:'PO-101',cat:43678,modes:[{t:'V',rx:145.9,tx:437.5,tt:141.3}]},{name:'AO-123',cat:61781,modes:[{t:'V',rx:435.4,tx:145.85,tt:67}]}];
+  return {WAKE,OPEN,OLD,parseTLE,buildTable,packet,dataPackets,timePacket,parseReply,info,crc32,DEF,J2000,D2};
+})();
+
+</script>
+<script>
+const T={id:{title:'Upload TLE satelit ke radio',sub:'Untuk UV-5RH Pro dengan firmware NUSA REV4W atau lebih baru.',h1:'1. Ambil TLE terbaru',fetch:'Ambil dari aprsid.com',pick:'Buka file TLE',more1:'Alamat lain atau tempel teks TLE',url:'Alamat file TLE',paste:'Teks TLE',use:'Pakai teks ini',
+h2:'2. Satelit yang dikirim',c1:'Satelit',c2:'Umur TLE',c3:'RX / TX (MHz)',c4:'Nada TX',add:'Tambah satelit lain',a1:'Nama atau nomor katalog',a2:'Nama di radio (maks. 7 huruf)',a3:'RX (MHz)',a4:'TX (MHz), kosongkan bila hanya RX',a5:'Nada TX (Hz)',addb:'Tambah',reset:'Kembalikan lima satelit awal',
+h3:'3. Posisi cadangan (boleh kosong)',p3:'Dipakai hanya bila GNSS radio belum mendapat posisi.',lat:'Lintang, selatan minus',lon:'Bujur, barat minus',geo:'Pakai lokasi saya',
+h4:'4. Kirim ke radio',s1:'Colok kabel program, nyalakan radio, biarkan di layar utama.',s2:'Klik Hubungkan lalu pilih port kabelnya.',s3:'Klik Upload dan jangan cabut kabel sampai selesai.',clk:'Setel juga jam satelit di radio dari komputer ini',con:'Hubungkan',up:'Upload ke radio',foot:'Perbarui TLE tiap 1 sampai 2 minggu. Channel dan setelan radio tidak disentuh.',other:'English',
+got:(n,m)=>`${n} satelit terbaca, ${m} dari daftar di bawah ditemukan.`,none:'Tidak ada TLE yang sah di data itu.',load:'Mengambil TLE...',cors:'Tidak bisa diambil langsung dari halaman ini. Unduh file TLE-nya lalu klik "Buka file TLE", atau taruh halaman ini di server yang sama dengan file TLE.',day:d=>d<1?'< 1 hari':Math.round(d)+' hari',miss:'tidak ada di TLE',del:'Hapus',rxo:'hanya RX',
+nos:'Peramban ini tidak mendukung kabel serial. Pakai Chrome atau Edge di komputer.',opening:'Membuka port...',noans:'Radio tidak menjawab. Tutup CPS, pastikan radio menyala di layar utama, lalu cabut dan colok lagi kabelnya.',noopen:'Radio sudah bangun, tetapi sesi upload tidak terbuka. Matikan dan nyalakan radio, lalu coba lagi.',oldfw:'Kabel sudah benar, tetapi firmware di radio belum bisa menerima TLE lewat kabel. Flash NUSA REV4W atau lebih baru dulu.',inuse:'Port sedang dipakai program lain. Tutup CPS atau program flash, lalu coba lagi.',needtle1:'Sekarang ambil TLE di langkah 1, lalu klik Upload.',conn:i=>`Radio terhubung. Isi sekarang: ${i.n} satelit, TLE ${i.date.toISOString().slice(0,10)}${i.uploaded?'':' (bawaan firmware)'}.`,sending:'Mengirim...',saving:'Menyimpan di radio...',done:(n,d)=>`Selesai. ${n} satelit tersimpan dan sudah dicek ulang, TLE ${d}. Buka Menu > Satellite di radio.`,older:'Tersimpan, tetapi TLE ini lebih tua dari bawaan firmware, jadi radio tetap memakai bawaannya.',fail:m=>'Gagal: '+m.replace(/\.$/,'')+'. Radio hanya memakai tabel yang utuh, jadi aman dicoba lagi.',posbad:'Posisi tidak sah. Contoh: -2.5333 dan 140.7000',geobad:'Lokasi tidak bisa dibaca. Isi manual.',addbad:'Isi nama satelit yang ada di TLE dan frekuensi RX 136-174 atau 400-480 MHz.',full:'Maksimum 31 satelit.',needtle:'Ambil TLE dulu.'},
+en:{title:'Upload satellite TLEs to the radio',sub:'For UV-5RH Pro with NUSA firmware REV4W or later.',h1:'1. Get the latest TLEs',fetch:'Get from aprsid.com',pick:'Open a TLE file',more1:'Another address, or paste TLE text',url:'TLE file address',paste:'TLE text',use:'Use this text',
+h2:'2. Satellites to send',c1:'Satellite',c2:'TLE age',c3:'RX / TX (MHz)',c4:'TX tone',add:'Add another satellite',a1:'Name or catalog number',a2:'Name on the radio (max. 7 letters)',a3:'RX (MHz)',a4:'TX (MHz), empty for receive only',a5:'TX tone (Hz)',addb:'Add',reset:'Restore the five default satellites',
+h3:'3. Fallback position (optional)',p3:'Used only while the radio has no GNSS position.',lat:'Latitude, south negative',lon:'Longitude, west negative',geo:'Use my location',
+h4:'4. Send to the radio',s1:'Plug in the programming cable, switch the radio on, leave it on the main screen.',s2:'Click Connect and choose the cable port.',s3:'Click Upload and keep the cable in until it is done.',clk:'Also set the satellite clock in the radio from this computer',con:'Connect',up:'Upload to radio',foot:'Refresh the TLEs every 1 to 2 weeks. Channels and radio settings are not touched.',other:'Bahasa Indonesia',
+got:(n,m)=>`${n} satellites read, ${m} of the list below found.`,none:'No valid TLE in that data.',load:'Getting TLEs...',cors:'This page cannot fetch it directly. Download the TLE file and click "Open a TLE file", or host this page on the same server as the TLE file.',day:d=>d<1?'< 1 day':Math.round(d)+(Math.round(d)===1?' day':' days'),miss:'not in the TLEs',del:'Remove',rxo:'RX only',
+nos:'This browser has no serial port support. Use Chrome or Edge on a computer.',opening:'Opening the port...',noans:'No answer from the radio. Close the CPS, leave the radio on at its main screen, then unplug and replug the cable.',noopen:'The radio woke up but the upload session did not open. Switch the radio off and on, then try again.',oldfw:'The cable is fine, but the firmware in the radio cannot take TLEs over the cable. Flash NUSA REV4W or later first.',inuse:'Another program is using the port. Close the CPS or the flashing tool, then try again.',needtle1:'Now get the TLEs in step 1, then click Upload.',conn:i=>`Radio connected. Stored now: ${i.n} satellites, TLE ${i.date.toISOString().slice(0,10)}${i.uploaded?'':' (built into the firmware)'}.`,sending:'Sending...',saving:'Saving in the radio...',done:(n,d)=>`Done. ${n} satellites saved and verified, TLE ${d}. Open Menu > Satellite on the radio.`,older:'Saved, but these TLEs are older than the ones in the firmware, so the radio keeps using its own.',fail:m=>'Failed: '+m.replace(/\.$/,'')+'. The radio only uses a complete table, so it is safe to try again.',posbad:'Invalid position. Example: -2.5333 and 140.7000',geobad:'Location not available. Type it in.',addbad:'Enter a satellite that is in the TLEs and an RX frequency of 136-174 or 400-480 MHz.',full:'31 satellites at most.',needtle:'Get the TLEs first.'}};
+const $=i=>document.getElementById(i),mem={get(k){try{return localStorage.getItem('nusatle_'+k)}catch{return null}},set(k,v){try{localStorage.setItem('nusatle_'+k,v)}catch{}}};
+let L=mem.get('lang')||(/^(id|ms|jv|su)\b/i.test(navigator.language||'')?'id':'en'),tle=new Map(),sats,port=null,rx=[],rd=null,busy=false,info=null;
+try{sats=JSON.parse(mem.get('sats'))||null}catch{} if(!Array.isArray(sats)||!sats.length)sats=structuredClone(NSAT.DEF);
+const t=(k,...a)=>{const v=T[L][k];return typeof v==='function'?v(...a):v},say=(id,m,c='')=>{$(id).textContent=m;$(id).className='st '+c};
+const fq=x=>x?x.toFixed(3):'';
+function paint(){document.documentElement.lang=L;document.title='NUSA UV-5RH: '+t('title');document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('lang').textContent=t('other');
+  const now=(Date.now()-NSAT.J2000)/NSAT.D2;$('rows').replaceChildren(...sats.map((s,i)=>{const r=document.createElement('tr'),k=tle.get(s.cat),c=(v,cl)=>{const d=document.createElement('td');d.style.whiteSpace='pre-line';d.textContent=v;if(cl)d.className=cl;r.append(d);return d};
+    c(s.name+'\n'+s.cat);c(k?t('day',Math.max(0,now-k.epoch)):tle.size?t('miss'):'-',k?(now-k.epoch>14?'bad n':'n'):tle.size?'bad':'dim');c(s.modes.map(m=>fq(m.rx)+' / '+(m.tx?fq(m.tx):t('rxo'))).join('\n'),'n');c(s.modes.map(m=>m.tt?m.tt.toFixed(1):'-').join('\n'),'n');
+    const b=document.createElement('button');b.className='s';b.textContent=t('del');b.onclick=()=>{sats.splice(i,1);keep()};c('').append(b);return r}));
+  $('names').replaceChildren(...[...tle].slice(0,4000).map(([c,v])=>{const o=document.createElement('option');o.value=v.name;o.label=String(c);return o}));
+  $('up').disabled=busy||!dev||!info||!sats.some(s=>tle.has(s.cat));$('con').disabled=busy;}
+function keep(){mem.set('sats',JSON.stringify(sats));paint()}
+function load(txt){const m=NSAT.parseTLE(txt);if(!m.size){say('st1',t('none'),'bad');return}tle=m;say('st1',t('got',m.size,sats.filter(s=>m.has(s.cat)).length),'ok');paint()}
+$('lang').onclick=()=>{L=L==='id'?'en':'id';mem.set('lang',L);['st1','st2','st3','st4'].forEach(i=>$(i).textContent='');paint()};
+$('fetch').onclick=async()=>{say('st1',t('load'));try{const r=await fetch($('url').value.trim(),{cache:'no-store'});if(!r.ok)throw 0;load(await r.text())}catch{say('st1',t('cors'),'bad')}};
+$('pick').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(f)load(await f.text());e.target.value=''};$('use').onclick=()=>load($('txt').value);
+$('reset').onclick=()=>{sats=structuredClone(NSAT.DEF);keep()};
+$('aname').onchange=()=>{const q=find($('aname').value);if(q&&!$('alab').value)$('alab').value=q[1].name.replace(/\s*\(.*/,'').slice(0,7)};
+const num=i=>{const v=$(i).value.trim().replace(',','.');return v===''?0:Number(v)},band=f=>(f>=136&&f<=174)||(f>=400&&f<=480);
+function find(q){q=q.trim().toUpperCase();if(!q)return null;for(const e of tle)if(String(e[0])===q||e[1].name.toUpperCase()===q)return e;for(const e of tle)if(e[1].name.toUpperCase().includes(q))return e;return null}
+$('addb').onclick=()=>{if(!tle.size){$('st2').textContent=t('needtle');return}const q=find($('aname').value),r=num('arx'),x=num('atx'),n=num('att');
+  if(!q||!band(r)||(x&&!band(x))||!(n>=0&&n<300)){$('st2').textContent=t('addbad');return}if(sats.length>=31){$('st2').textContent=t('full');return}
+  const nm=($('alab').value.trim()||q[1].name).replace(/[^\x20-\x7e]/g,'').slice(0,7),old=sats.find(s=>s.cat===q[0]),m={t:'V',rx:r,tx:x||0,tt:n||0};if(old&&old.modes.length<3)old.modes.push(m);else if(old)old.modes[2]=m;else sats.push({name:nm,cat:q[0],modes:[m]});
+  ['aname','alab','arx','atx','att'].forEach(i=>$(i).value='');$('st2').textContent='';keep()};
+$('lat').value=mem.get('lat')||'';$('lon').value=mem.get('lon')||'';
+function pos(){const a=$('lat').value.trim().replace(',','.'),o=$('lon').value.trim().replace(',','.');if(!a&&!o)return null;const p={lat:Number(a),lon:Number(o)};if(!a||!o||!(Math.abs(p.lat)<=90)||!(Math.abs(p.lon)<=180))throw new Error(t('posbad'));mem.set('lat',a);mem.set('lon',o);return p}
+$('geo').onclick=()=>{$('st3').textContent='';const no=()=>$('st3').textContent=t('geobad');if(!navigator.geolocation)return no();navigator.geolocation.getCurrentPosition(p=>{$('lat').value=p.coords.latitude.toFixed(4);$('lon').value=p.coords.longitude.toFixed(4)},no,{timeout:15000})};
+/* kabel */
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function pump(){while(port&&port.readable){const r=port.readable.getReader();rd=r;try{for(;;){const{value,done}=await r.read();if(done)break;rx.push(...value)}}catch{}finally{r.releaseLock()}if(!port||port._stop)break;await wait(20)}}
+async function put(b){const w=port.writable.getWriter();try{await w.write(b)}finally{w.releaseLock()}}
+async function until(f,ms){const end=Date.now()+ms;for(;;){const a=f();if(a)return a;if(Date.now()>=end)return null;await wait(5)}}
+async function cmd(p,ms=1200,tries=3){let a=null;for(let k=0;k<tries;k++){rx=[];await put(p);a=await until(()=>NSAT.parseReply(rx),ms);if(a&&!(a.c==='E'&&a.d[0]===0x58))return a}return a}
+async function close(){const p=port;port=null;if(p){p._stop=true;try{await rd?.cancel()}catch{}await wait(30);try{await p.close()}catch{}}}
+async function open(p,baud){await close();p._stop=false;await p.open({baudRate:baud,bufferSize:4096});try{await p.setSignals({dataTerminalReady:true,requestToSend:true})}catch{}port=p;pump();await wait(120)}
+/* bangunkan port kabel radio lalu buka sesi; kembali: info radio */
+async function link(p){let heard=0,old=false;
+  for(const baud of [115200,115200,115200,113600,113600]){await open(p,baud);let a=null;for(let k=0;k<4&&!a;k++){rx=[];await put(NSAT.WAKE);a=await until(()=>rx.includes(0x41),350)}if(a)heard++;await wait(30);rx=[];await put(NSAT.OPEN);
+    const r=await until(()=>NSAT.parseReply(rx)||(rx.length===1&&rx[0]===NSAT.OLD&&a?{c:'old'}:null),900);if(r&&r.c==='I')return NSAT.info(r.d);if(r&&r.c==='old'){await wait(40);if(rx.length===1)old=true}
+    if(old)break;await wait(1300)}
+  const e=new Error(t(old?'oldfw':heard?'noopen':'noans'));e.plain=true;throw e}
+const bye=()=>cmd(NSAT.packet('X'),400,1);
+function oops(e){say('st4',e.plain?e.message:/open|access|busy|use/i.test(e.message||'')&&['NetworkError','InvalidStateError'].includes(e.name)?t('inuse'):t('fail',e.message||e.name),'bad')}
+let dev=null;
+$('con').onclick=async()=>{if(!('serial'in navigator)){say('st4',t('nos'),'bad');return}info=null;try{await close();const p=await navigator.serial.requestPort();busy=true;paint();say('st4',t('opening'));info=await link(p);dev=p;await bye();say('st4',t('conn',info)+(tle.size?'':' '+t('needtle1')),'ok')}
+  catch(e){info=null;if(e.name==='NotFoundError')say('st4','');else oops(e)}await close();busy=false;paint()};
+$('up').onclick=async()=>{let p;$('st3').textContent='';try{p=pos()}catch(e){$('st3').textContent=e.message;return}busy=true;paint();$('pg').hidden=false;$('pg').value=0;
+  try{const tab=NSAT.buildTable(sats,tle,p),D=NSAT.dataPackets(tab);say('st4',t('opening'));await link(dev);say('st4',t('sending'));
+    if($('clk').checked){const a=await cmd(NSAT.timePacket(Date.now()));if(!a||a.c!=='K')throw new Error('T')}
+    for(let i=0;i<D.length;i++){const a=await cmd(D[i]);if(!a||a.c!=='K'||a.d[0]!==D[i][5]||a.d[1]!==D[i][6])throw new Error('D'+i);$('pg').value=(i+1)/(D.length+2)}
+    say('st4',t('saving'));const w=await cmd(NSAT.packet('W'),4000,2);if(!w||w.c!=='K')throw new Error('W'+(w?String.fromCharCode(...w.d):''));
+    for(let o=0;o<tab.length;o+=32){const n=Math.min(32,tab.length-o),a=await cmd(NSAT.packet('R',[o&255,o>>8,n]));if(!a||a.c!=='R'||a.d.some((b,k)=>b!==tab[o+k]))throw new Error('R'+o)}
+    $('pg').value=1;await bye();const v=new DataView(tab.buffer);say('st4',w.d[0]?t('done',v.getUint16(6,true),new Date(NSAT.J2000+v.getUint32(12,true)*NSAT.D2).toISOString().slice(0,10)):t('older'),w.d[0]?'ok':'bad')}
+  catch(e){oops(e)}await close();busy=false;paint()};
+navigator.serial?.addEventListener('disconnect',e=>{if(e.target===dev){dev=null;info=null;close();paint()}});
+paint();if(!('serial'in navigator))say('st4',t('nos'),'bad');
+</script>
+</body>
+</html>
