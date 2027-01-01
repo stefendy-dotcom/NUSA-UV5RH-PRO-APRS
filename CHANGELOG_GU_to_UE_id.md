@@ -6,7 +6,7 @@ Mulai REV4S ada juga file untuk **Board V2** (tampil sebagai `NUSA UA2`).
 
 | Versi di layar | Nama rilis | Dasar | Status pengujian |
 |---|---|---|---|
-| **NUSA UE** (Board V1) / **NUSA UE2** (Board V2) | **REV4W** | UD | layar GPS satu halaman, tanda "D" digipeater; emulator, belum dilaporkan dari radio |
+| **NUSA UE** (Board V1) / **NUSA UE2** (Board V2) | **REV4W** | UD | layar GPS satu halaman, tanda "D" digipeater; **di radio: berjalan di Board V1 dan V2, tanda "D" dan layar GPS terlihat benar di V1 (foto)**; kontak satelit belum dicoba |
 | NUSA UD / UD2 | REV4V (tidak dirilis) | UC | upload TLE lewat port kabel yang benar; **di radio Board V1: flash, upload TLE, dan menu Satellite berhasil** |
 | NUSA UC / UC2 | REV4U (tidak dirilis) | UB | pelacakan satelit, pertama; **di radio: upload TLE gagal** (diperbaiki di UD) |
 | **NUSA UB** (Board V1) / **NUSA UB2** (Board V2) | **REV4T** | UA | huruf yang sedang dipilih terbaca di tema Day; emulator, belum di radio |
@@ -56,7 +56,9 @@ SHA-256: `c858892841e85e260af2fda037ac7522c2f8d7552599f6b915cb722a0d37c8b5`
 
 **Uji (emulator)**: 681 kiriman GNSS (330 rusak) dengan hasil pengurai bawaan sama dan hitungan satelit benar; tombol di layar GPS; "D" lewat alur menu asli di dua tema, satu dan dua baris; 184 rutin layar x 2 tema sama dengan UB kecuali layar GPS; pelacakan, upload TLE, digipeater, PTT, dan penerimaan lulus di kedua file.
 
-**Batasan**: belum dikonfirmasi di radio. File Board V2 belum pernah di-flash. Detail di `REV4W_NOTES.md`.
+**Di radio**: berjalan di Board V1 dan Board V2. Di Board V1, tanda "D" dan layar GPS terlihat benar (foto, GPS belum fix). Modul GNSS melaporkan GPS dan BDS.
+
+**Batasan**: layar GPS saat fix dan kontak satelit sungguhan belum dikonfirmasi di radio. Detail di `REV4W_NOTES.md`.
 
 ---
 

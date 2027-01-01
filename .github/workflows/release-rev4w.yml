@@ -26,7 +26,7 @@ jobs:
           test "$(sha256sum "$F1" | awk '{print $1}')" = "83e45e242040f721a75d49bb4ef41e6170c49482b33f76d58e11b5ad7ddf839f"
           test "$(sha256sum "$F2" | awk '{print $1}')" = "6a5d8e7cabac607afd87a4c20df577fd36129e81c3426374822ddd7593ecae31"
           test "$(sha256sum "$H" | awk '{print $1}')" = "c858892841e85e260af2fda037ac7522c2f8d7552599f6b915cb722a0d37c8b5"
-          for i in rev4w_banner.png rev4w_gps_digi_en.png rev4w_gps_digi_id.png rev4w_satellite_en.png rev4w_satellite_id.png rev4w_tle_upload_en.png rev4w_tle_upload_id.png; do
+          for i in rev4w_photo_radio.jpg rev4w_banner.png rev4w_gps_digi_en.png rev4w_gps_digi_id.png rev4w_satellite_en.png rev4w_satellite_id.png rev4w_tle_upload_en.png rev4w_tle_upload_id.png; do
             test -f "docs/rev4w/$i"
           done
 

@@ -59,7 +59,11 @@ You can add other low-orbit satellites on the same page, 31 in total.
 - Hold the red key again for the radar, as before. Date and time are still in Menu > GNSS > GPS Info.
 - **"D" in the top bar** means the digipeater is working: DIGI ON and APRS Ctrl ON.
 
-> **Status: TEST.** On the author's **Board V1** radio, the build just before this one (REV4V) was flashed, TLEs were uploaded over the cable, and the Satellite menu ran well. **Not yet confirmed on a radio:** the new GPS page, the "D", and a real satellite contact (reception, Doppler and transmitting were checked in an emulator only). **The Board V2 file has not been tried on a radio at all.** Reports are very welcome.
+On the author's radio, with the digipeater on and the GPS still searching indoors:
+
+<img src="https://raw.githubusercontent.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/main/docs/rev4w/rev4w_photo_radio.jpg" width="760" alt="The D in the top bar and the new GPS page on the radio (photo)">
+
+> **Status: TEST.** **Seen working on the author's radios:** REV4W runs on **Board V1 and Board V2**; the "D" and the new GPS page were confirmed on Board V1. TLE upload over the cable and the Satellite menu were confirmed on Board V1 with REV4V, the build just before this one. **Not yet confirmed on a radio:** a real satellite contact (reception, Doppler and transmitting were checked in an emulator only) and the GPS page with a fix. Reports are very welcome.
 
 ### Good to know
 
@@ -67,8 +71,8 @@ You can add other low-orbit satellites on the same page, 31 in total.
 - You may hear a small click when the receive frequency is corrected.
 - IO-86, PO-101 and the ISS repeater are not always switched on. SO-50 is a good first try.
 - Passes that stay below 5° are not listed. A directional antenna helps a lot.
-- If the GPS page shows `--` next to GPS / BDS / GLO while you have a fix, your GPS module does not send these details. `Lock` is still right.
-- The files are 24 KB larger than REV4T. If your flashing program refuses the Board V2 file, stay with REV4T and please report it.
+- The author's radio reports GPS and BDS (BeiDou). Other systems appear only if your GPS module has them. If the GPS page shows `--` next to GPS / BDS / GLO while you have a fix, your GPS module does not send these details. `Lock` is still right.
+- The files are 24 KB larger than REV4T. They were accepted by the author's Board V1 and Board V2 radios. If your flashing program refuses the file, stay with REV4T and please report it.
 
 ### How it was tested
 
@@ -149,7 +153,11 @@ Satelit orbit rendah lain bisa ditambahkan di halaman yang sama, total 31.
 - Tekan lama tombol merah sekali lagi untuk radar, seperti biasa. Tanggal dan jam tetap ada di Menu > GNSS > GPS Info.
 - **"D" di bar atas** berarti digipeater sedang bekerja: DIGI ON dan APRS Ctrl ON.
 
-> **Status: TEST.** Di radio **Board V1** milik pembuat, build tepat sebelum ini (REV4V) sudah di-flash, TLE berhasil di-upload lewat kabel, dan menu Satellite berjalan lancar. **Belum dikonfirmasi di radio:** halaman GPS baru, tanda "D", dan kontak satelit sungguhan (penerimaan, Doppler, dan pancaran baru diperiksa di emulator). **File Board V2 sama sekali belum dicoba di radio.** Laporan sangat membantu.
+Di radio pembuat, dengan digipeater aktif dan GPS masih mencari di dalam ruangan:
+
+<img src="https://raw.githubusercontent.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/main/docs/rev4w/rev4w_photo_radio.jpg" width="760" alt="Tanda D di bar atas dan halaman GPS baru di radio (foto)">
+
+> **Status: TEST.** **Sudah terlihat bekerja di radio pembuat:** REV4W berjalan di **Board V1 dan Board V2**; tanda "D" dan halaman GPS baru sudah dikonfirmasi di Board V1. Upload TLE lewat kabel dan menu Satellite sudah dikonfirmasi di Board V1 dengan REV4V, build tepat sebelum ini. **Belum dikonfirmasi di radio:** kontak satelit sungguhan (penerimaan, Doppler, dan pancaran baru diperiksa di emulator) dan halaman GPS saat sudah fix. Laporan sangat membantu.
 
 ### Perlu diketahui
 
@@ -157,8 +165,8 @@ Satelit orbit rendah lain bisa ditambahkan di halaman yang sama, total 31.
 - Mungkin terdengar bunyi klik kecil saat frekuensi terima dikoreksi.
 - IO-86, PO-101, dan repeater ISS tidak selalu aktif. SO-50 cocok untuk percobaan pertama.
 - Lintasan yang tidak sampai 5° tidak ditampilkan. Antena arah sangat membantu.
-- Kalau halaman GPS menampilkan `--` di sebelah GPS / BDS / GLO padahal sudah fix, modul GPS Anda tidak mengirim rincian itu. Angka `Lock` tetap benar.
-- Ukuran filenya 24 KB lebih besar dari REV4T. Kalau program flash menolak file Board V2, tetap pakai REV4T dan tolong laporkan.
+- Radio pembuat melaporkan GPS dan BDS (BeiDou). Sistem lain hanya muncul bila modul GPS Anda memilikinya. Kalau halaman GPS menampilkan `--` di sebelah GPS / BDS / GLO padahal sudah fix, modul GPS Anda tidak mengirim rincian itu. Angka `Lock` tetap benar.
+- Ukuran filenya 24 KB lebih besar dari REV4T. Radio Board V1 dan Board V2 milik pembuat menerimanya. Kalau program flash menolak filenya, tetap pakai REV4T dan tolong laporkan.
 
 ### Cara mengujinya
 
