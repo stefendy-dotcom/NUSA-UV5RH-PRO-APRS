@@ -1,3 +1,5 @@
+> **Replaced by REV4T / NUSA UB on 1 January 2027: see `REV4T_NOTES.md`.** / **Diganti oleh REV4T / NUSA UB pada 1 Januari 2027: lihat `REV4T_NOTES.md`.**
+
 ![REV4S / NUSA UA](https://raw.githubusercontent.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/main/docs/rev4s/rev4s_banner.png)
 
 # REV4S / NUSA UA: see which character you are picking, now also for Board V2

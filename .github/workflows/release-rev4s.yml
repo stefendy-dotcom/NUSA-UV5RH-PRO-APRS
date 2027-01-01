@@ -1,6 +1,7 @@
-name: Publish NUSA UA REV4S Release
+name: Publish NUSA UB REV4T files in the REV4S release
 
-# Manual trigger only: Actions -> "Publish NUSA UA REV4S Release" -> Run workflow
+# Manual trigger only: Actions -> "Publish NUSA UB REV4T files in the REV4S release" -> Run workflow
+# The release keeps the tag REV4S; its firmware files were replaced by REV4T on 1 January 2027.
 on:
   workflow_dispatch:
 
@@ -11,32 +12,32 @@ jobs:
   release:
     runs-on: ubuntu-latest
     env:
-      F1: NUSA_UV5RH_BOARDV1_REV4S_GNSS_GU_ONEPAGE_UA_NUSASTYLE_TEST.dat
-      F2: NUSA_UV5RH_BOARDV2_REV4S_GNSS_GU_ONEPAGE_UA2_NUSASTYLE_TEST.dat
+      F1: NUSA_UV5RH_BOARDV1_REV4T_GNSS_GU_ONEPAGE_UB_NUSASTYLE_TEST.dat
+      F2: NUSA_UV5RH_BOARDV2_REV4T_GNSS_GU_ONEPAGE_UB2_NUSASTYLE_TEST.dat
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Verify firmware files
         run: |
-          test -f REV4S_NOTES.md
+          test -f REV4T_NOTES.md
           test "$(stat -c %s "$F1")" = "409680"
           test "$(stat -c %s "$F2")" = "409680"
-          test "$(sha256sum "$F1" | awk '{print $1}')" = "368ddb74f0ed672f66b1bb42dadd264a1ea7baff0c0399161c76bda308d2f64c"
-          test "$(sha256sum "$F2" | awk '{print $1}')" = "6d7198d6367439357a12ab1238e0edcfa3045e58a6cc0fdae26f483992798d2b"
-          for i in rev4s_banner.png rev4s_symbol_picker_en.png rev4s_symbol_picker_id.png; do
-            test -f "docs/rev4s/$i"
+          test "$(sha256sum "$F1" | awk '{print $1}')" = "6fb19bf0d829e48437fadd1caff277f3ea99f672fa078c7b32a73d649a6c72f7"
+          test "$(sha256sum "$F2" | awk '{print $1}')" = "8fa809fb6ac5243ed5b167c53f00c6c6b76785503330ad4dfc93be2f962272f2"
+          for i in rev4t_banner.png rev4t_letter_picker_en.png rev4t_letter_picker_id.png; do
+            test -f "docs/rev4t/$i"
           done
 
-      - name: Create or update REV4S release
+      - name: Replace the files and notes of release REV4S
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TITLE="NUSA UV-5RM / UV-5RH APRS REV4S / NUSA UA for Board V1 and Board V2 (TEST)"
-          if gh release view REV4S >/dev/null 2>&1; then
-            echo "Release REV4S exists; updating assets and notes."
-            gh release upload REV4S "$F1" "$F2" --clobber
-            gh release edit REV4S --title "$TITLE" --notes-file REV4S_NOTES.md --latest
-          else
-            gh release create REV4S "$F1" "$F2" --target main --title "$TITLE" --notes-file REV4S_NOTES.md --latest
-          fi
+          TITLE="NUSA UV-5RM / UV-5RH APRS REV4T / NUSA UB for Board V1 and Board V2 (TEST)"
+          gh release upload REV4S "$F1" "$F2" --clobber
+          for old in NUSA_UV5RH_BOARDV1_REV4S_GNSS_GU_ONEPAGE_UA_NUSASTYLE_TEST.dat NUSA_UV5RH_BOARDV2_REV4S_GNSS_GU_ONEPAGE_UA2_NUSASTYLE_TEST.dat; do
+            if gh release view REV4S --json assets --jq '.assets[].name' | grep -qx "$old"; then
+              gh release delete-asset REV4S "$old" --yes
+            fi
+          done
+          gh release edit REV4S --title "$TITLE" --notes-file REV4T_NOTES.md --latest
