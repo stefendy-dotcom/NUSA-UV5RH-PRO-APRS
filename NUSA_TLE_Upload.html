@@ -19,14 +19,14 @@ section{background:var(--card);border:1px solid var(--line);border-radius:10px;p
 button{font:inherit;font-weight:600;color:var(--tx);background:#12324b;border:1px solid #2b5878;border-radius:8px;padding:9px 14px;min-height:42px;cursor:pointer}
 button:hover:not(:disabled){background:#184060}
 button:disabled{opacity:.45;cursor:not-allowed}
-button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
 button.go{background:var(--gold);border-color:var(--gold);color:#1b1300}
 button.go:hover:not(:disabled){background:#ffc95a}
 button.s{padding:4px 10px;min-height:34px;font-weight:500}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-input,textarea{font:inherit;color:var(--tx);background:var(--in);border:1px solid #2b5878;border-radius:8px;padding:8px 10px;width:100%}
+input,textarea,select{font:inherit;color:var(--tx);background:var(--in);border:1px solid #2b5878;border-radius:8px;padding:8px 10px;width:100%}
 textarea{min-height:110px;font:13px/1.4 ui-monospace,Consolas,monospace}
-label{display:block;font-size:14px;color:var(--dim)}
+label{display:block;font-size:14px;color:var(--dim)}label>span{display:block;margin-bottom:4px}
 .f{flex:1 1 130px}
 .st{margin-top:10px;min-height:24px}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.dim{color:var(--dim)}
@@ -39,7 +39,8 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--cy)}
 details>div{margin-top:10px}
 progress{width:100%;height:12px;accent-color:var(--gold);margin-top:10px}
 ol{margin:0;padding-left:20px}li{margin:3px 0}
-.chk{display:flex;gap:8px;align-items:center;color:var(--tx);font-size:15px}.chk input{width:18px;height:18px}
+.m{align-items:flex-end;margin-top:8px}.m .s{min-height:42px}.m .f{flex-basis:120px}
+.chk{display:flex;gap:8px;align-items:center;color:var(--tx);font-size:15px}.chk>span{margin:0}.chk input{width:18px;height:18px}
 @media(max-width:520px){h1{font-size:20px}}
 </style>
 </head>
@@ -61,10 +62,13 @@ ol{margin:0;padding-left:20px}li{margin:3px 0}
 <section>
 <h2 data-t="h2"></h2>
 <div class="tw"><table><thead><tr><th data-t="c1"></th><th data-t="c2"></th><th data-t="c3"></th><th data-t="c4"></th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
-<details><summary data-t="add"></summary><div>
-<div class="row"><label class="f"><span data-t="a1"></span><input id="aname" list="names" autocomplete="off"></label><label class="f"><span data-t="a2"></span><input id="alab" maxlength="7"></label></div><datalist id="names"></datalist>
-<div class="row" style="margin-top:8px"><label class="f"><span data-t="a3"></span><input id="arx" inputmode="decimal" placeholder="436.795"></label><label class="f"><span data-t="a4"></span><input id="atx" inputmode="decimal" placeholder="145.850"></label><label class="f"><span data-t="a5"></span><input id="att" inputmode="decimal" placeholder="67.0"></label></div>
-<div class="row" style="margin-top:10px"><button class="s" id="addb" data-t="addb"></button><button class="s" id="reset" data-t="reset"></button><span id="st2" role="status"></span></div></div></details>
+<details id="addbox"><summary data-t="add"></summary><div>
+<div class="row"><label class="f"><span data-t="a1"></span><input id="aname" list="names" autocomplete="off" spellcheck="false" placeholder="SO-131"></label><label class="f"><span data-t="a2"></span><input id="alab" maxlength="7" autocomplete="off" spellcheck="false"></label></div><datalist id="names"></datalist>
+<div class="st" id="hit" role="status"></div>
+<div id="modes"></div>
+<div class="row" style="margin-top:12px"><button id="addb"></button><button class="s" id="addm" data-t="addm"></button><button class="s" id="reset" data-t="reset"></button></div>
+<div class="st" id="st2" role="status"></div>
+<p class="dim" style="font-size:13px;margin:8px 0 0" data-t="src"></p></div></details>
 </section>
 
 <section>
@@ -89,17 +93,21 @@ ol{margin:0;padding-left:20px}li{margin:3px 0}
 const NSAT=(()=>{
   const D2=86400000, J2000=Date.UTC(2000,0,1), NONE=0x7fffffff;
   const ckOk=l=>{let s=0;for(const c of l.slice(0,68))s+=c>='0'&&c<='9'?+c:c==='-'?1:0;return s%10===+l[68];};
+  /* nomor > 99999 ditulis huruf + 4 angka (Alpha-5, tanpa I dan O): A1101 = 101101 */
+  const cat5=s=>{s=s.trim();if(/^\d{1,9}$/.test(s))return +s;if(!/^[A-HJ-NP-Z]\d{4}$/.test(s))return NaN;return (10+'ABCDEFGHJKLMNPQRSTUVWXYZ'.indexOf(s[0]))*10000+ +s.slice(1);};
   function parseTLE(txt){                                     // Map nomor katalog -> {name,l1,l2,epoch}
     const L=txt.split(/\r?\n/).map(x=>x.trimEnd()),o=new Map();
     for(let i=0;i+1<L.length;i++){const a=L[i],b=L[i+1];
-      if(/^\d+$/.test(a.slice(2,7).trim())&&a.startsWith('1 ')&&b.startsWith('2 ')&&a.length>=69&&b.length>=69&&a.slice(2,7)===b.slice(2,7)&&ckOk(a)&&ckOk(b)){
-        const p=i>0?L[i-1]:'';const n=p&&!/^[12] /.test(p)?p.replace(/^0 /,'').trim():a.slice(2,7);
-        o.set(+a.slice(2,7),{name:n,l1:a,l2:b,epoch:epoch(a)});}}
+      const id=cat5(a.slice(2,7));
+      if(id>=0&&a.startsWith('1 ')&&b.startsWith('2 ')&&a.length>=69&&b.length>=69&&a.slice(2,7)===b.slice(2,7)&&ckOk(a)&&ckOk(b)){
+        const p=i>0?L[i-1]:'';const n=p&&!/^[12] /.test(p)?p.replace(/^0 /,'').trim():String(id);
+        o.set(id,{name:n,l1:a,l2:b,epoch:epoch(a)});}}
     return o;}
   function epoch(a){let y=+a.slice(18,20);y+=y<57?2000:1900;return (Date.UTC(y,0,1)-J2000)/D2+parseFloat(a.slice(20,32))-1;}   // hari sejak 1-1-2000 UTC
   const ex=s=>{const d=s.slice(1,6).trim();return Number((s[0]==='-'?'-':'')+'0.'+(d||'0')+'e'+(s.slice(6,8).trim()||'0'));};
   function elements(a,b){const r=Math.PI/180,f=(i,j)=>parseFloat(b.slice(i,j));
     return [epoch(a),f(8,16)*r,f(17,25)*r,Number('0.'+b.slice(26,33).replace(/ /g,'0')),f(34,42)*r,f(43,51)*r,f(52,63)*2*Math.PI/1440,ex(a.slice(53,61))];}
+  const high=r=>parseFloat(r.l2.slice(52,63))<6.4;            // periode > 225 menit: firmware tidak bisa menghitungnya
   const bcd=t=>t?parseInt(String(Math.round(t*10)),16):0;
   function crc32(u){let c=~0;for(const b of u){c^=b;for(let i=0;i<8;i++)c=(c>>>1)^(0xedb88320&-(c&1));}return ~c>>>0;}
   function buildTable(sats,tle,pos){                          // sats: [{name,cat,modes:[{t:'V',rx,tx,rt,tt}]}]
@@ -123,66 +131,194 @@ const NSAT=(()=>{
       if(x===0)return {c:String.fromCharCode(b[i+2]),d:Uint8Array.from(b.slice(i+4,i+4+n)),end:i+n+5};}
     return null;}
   function info(d){const v=new DataView(d.buffer,d.byteOffset);const f=v.getUint32(4,true);return {n:f&0xffff,uploaded:!!(f>>16),date:new Date(J2000+v.getUint32(8,true)*D2),time:v.getUint32(16,true)?new Date(J2000+v.getUint32(16,true)*1000):null,lat:v.getInt32(20,true)===NONE?null:v.getInt32(20,true)/1e6,lon:v.getInt32(24,true)===NONE?null:v.getInt32(24,true)/1e6};}
-  const DEF=[{name:'IO-86',cat:40931,modes:[{t:'V',rx:435.88,tx:145.88,tt:88.5},{t:'A',rx:145.825}]},{name:'ISS',cat:25544,modes:[{t:'V',rx:437.8,tx:145.99,tt:67},{t:'A',rx:145.825},{t:'S',rx:145.8}]},
-    {name:'SO-50',cat:27607,modes:[{t:'V',rx:436.795,tx:145.85,tt:67},{t:'T',rx:436.795,tx:145.85,tt:74.4}]},{name:'PO-101',cat:43678,modes:[{t:'V',rx:145.9,tx:437.5,tt:141.3}]},{name:'AO-123',cat:61781,modes:[{t:'V',rx:435.4,tx:145.85,tt:67}]}];
-  return {WAKE,OPEN,OLD,parseTLE,buildTable,packet,dataPackets,timePacket,parseReply,info,crc32,DEF,J2000,D2};
+  /* daftar satelit: nomor | nama di radio | nama lain | mode. V suara, A APRS/data, S SSTV, T nada pembuka; RX/TX@nada TX. Tanpa mode = belum ada sinyal FM yang dikenal */
+  const DB=`
+40931|IO-86|LAPAN-A2,LAPAN A2,ORARI|V435.88/145.88@88.5 A145.825
+25544|ISS|ISS (ZARYA),ZARYA,ARISS|V437.8/145.99@67 A145.825 S145.8
+27607|SO-50|SAUDISAT-1C,SAUDISAT 1C|V436.795/145.85@67 T436.795/145.85@74.4
+43678|PO-101|DIWATA-2,DIWATA-2B|V145.9/437.5@141.3
+61781|AO-123|ASRTU-1,RS64S|V435.4/145.85@67
+101101|SO-131|UNNE-1B,HADES-E2|V436.888/145.925
+101102|SO-132|HADES-L|V436.665
+43017|AO-91|FOX-1B,RADFXSAT|V145.96/435.25
+40908|CAS-3H|LILACSAT-2,LILACSAT 2,XW-2H|V437.2/144.35 A144.39
+67291|RS95S|QMR-KWT-2,QMR-KWT 2|V436.95/145.92@67 S436.95
+22825|AO-27|EYESAT-1,EYESAT A|V436.795/145.85
+44530|TAURUS1|TAURUS-1,JINNIUZUO-1|V436.76/145.82@67
+100470|JAMX01|BJ1BJA|V435.5/145.95 S435.175
+63217|TVL2-1|TEVEL2-1|V436.4/145.97
+63219|TVL2-2|TEVEL2-2|V436.4/145.97
+63218|TVL2-3|TEVEL2-3|V436.4/145.97
+63213|TVL2-4|TEVEL2-4|V436.4/145.97
+63214|TVL2-5|TEVEL2-5|V436.4/145.97
+63215|TVL2-6|TEVEL2-6|V436.4/145.97
+63238|TVL2-7|TEVEL2-7|V436.4/145.97
+63239|TVL2-8|TEVEL2-8|V436.4/145.97
+63237|TVL2-9|TEVEL2-9|V436.4/145.97
+48274|CSS|TIANGONG,TIANHE,CSS (TIANHE-1)|V145.985/145.85 A145.825 A437.55
+59112|SONATE2|SONATE-2|A145.825 S145.88
+26931|NO-44|PCSAT|A145.825
+69880|SCION-X|INSPIRESAT 6|A145.825
+69916|KOYO|KOYOSC|A145.825
+98185|MOMIJI||A145.825
+98236|GUARANI|GUARANISAT-2,GUARANISAT 2|A145.825
+98600|RIDU-1|RIDU-SAT 1,RIDU-SAT-1|A145.825
+98707|PARUST1|PARUS-T1|A145.825
+32791|CO-66|SEEDS II,SEEDS-II|S437.485
+49396|TS-4|TEIKYOSAT-4,OORURI|S437.45
+57172|RS40S|UMKA-1|S437.625
+57180|RS58S|MONITOR-3|S435.29
+57182|RS57S|MONITOR-4|S436.08
+57203|RS27S|UTMN2|S436.125
+67279|HC1PX|GALAPAGOS-UTE-SWSU|S437.05
+67287|RS90S|LUCA|S437.18
+67290|RS18S|SAKHACUBE-CHOLBON,CHOLBON|S437.35
+27844|CO-55|CUTE-1|A437.47
+27848|CO-57|CUBESAT XI-IV|A437.49
+32785|CO-65|CUTE-1.7+APD II,CUTE-1.7+APD 2|A437.475
+38763|CP5||A437.405
+39440|LO-74|CUBEBUG-2|A437.445
+43679|STARSAO|STARS-AO|A437.4
+68795|FO-126|ORIGAMISAT-2|A437.505
+7530|AO-7|OSCAR 7|
+14129|AO-10|PHASE 3-B|
+14781|UO-11|UOSAT 2|
+20439|AO-16|PACSAT|
+20442|LO-19|LUSAT|
+22826|IO-26|ITAMSAT|
+23439|RS-15|RADIO ROSTO|
+24278|FO-29|JAS-2|
+26609|AO-40|AMSAT OSCAR 40|
+27939|RS-22|MOZHAYETS 4|
+28375|AO-51|ECHO|
+28650|VO-52|HAMSAT|
+28895|CO-58|CUBESAT XI-V|
+32953|RS-30|YUBILEINY|
+36122|HO-68|XIWANG-1,XW-1|
+39444|AO-73|FUNCUBE-1|
+40025|EO-79|QB50P1|
+40032|EO-80|QB50P2|
+40967|AO-85|FOX-1A|
+43700|QO-100|ES'HAIL 2|
+43770|AO-95|FOX-1CLIFF|
+43803|JO-97|JY1SAT|
+44881|CAS-6|TIANQIN 1|
+44909|RS-44|DOSAAF-85|
+50466|HO-113|XW-3,CAS-9|
+53106|IO-117|GREENCUBE|
+57168|RS37S|RESHUCUBE-2|
+57174|RS43S|SATURN|
+57178|RS42S|CUBESX-HSE-3|
+57184|RS39S|MONITOR-2|
+57187|RS60S|SVYATOBOR-1|
+57189|RS38S|VIZARD-METEO|
+57191|RS46S|POLYTECH UNIVERSE-3|
+57195|RS24S|AVION KALUGA 650|
+57217|RS47S|KUZGTU-1|
+61746|RS67S|COLIBRI-S|
+61747|RS71S|POLYTECH UNIVERSE-4|
+61749|RS68S|VIZARD-ION|
+61753|RS81S|HORS 3|
+61754|RS82S|HORS 4|
+61779|RS65S|ALTAIR|
+61784|RS75S|SAMSAT-IONOSPHERE|
+64881|RS61S|239ALFEROV|
+67284|RS83S|LOBACHEVSKY|
+68446|HADESSA|HADES-SA,SPINNYONE|
+98783|RS41S|SWSU-60,FRANK-1|`.trim().split('\n').map(l=>{const [c,n,a,m]=l.split('|');return {cat:+c,name:n,alt:a?a.split(','):[],modes:m?m.split(' ').map(x=>{const [,t,r,u,k]=/^(.)([\d.]+)(?:\/([\d.]+))?(?:@([\d.]+))?$/.exec(x),o={t,rx:+r};if(u)o.tx=+u;if(k)o.tt=+k;return o}):[]}});
+  const DEF=[40931,25544,27607,43678,61781].map(c=>{const d=DB.find(x=>x.cat===c);return {name:d.name,cat:c,modes:d.modes}});
+  const U=x=>x.trim().toUpperCase(),K=x=>U(x).replace(/[^A-Z0-9]/g,''),OSC=/^([A-Z]{2}-\d+|RS\d+S)$/;
+  const parts=n=>{const m=/^(.*?)\s*\((.*)\)\s*$/.exec(n);return m?[m[1],...m[2].split(',')].map(U).filter(Boolean):[]};
+  function short(n){                                          // nama TLE -> paling banyak 7 huruf
+    const p=parts(n),s=(p.find(x=>OSC.test(x))||p[0]||U(n)).replace(/[^\x20-\x7e]/g,'');if(s.length<=7)return s;
+    const m=/^(.*)[ -]([^ -]{1,4})$/.exec(s),h=x=>x.replace(/[ .+-]/g,'');return m?h(m[1]).slice(0,7-m[2].length)+m[2]:h(s).slice(0,7);}
+  function index(tle){                                        // satu baris per satelit: yang ada di TLE, lalu yang hanya ada di daftar
+    const by=new Map(DB.map(d=>[d.cat,d])),free=new Map();for(const d of DB)if(!tle.has(d.cat))for(const n of [d.name,...d.alt])free.set(U(n),d);
+    const seen=new Set(),o=[...tle].map(([cat,rec])=>{const p=parts(rec.name),d=by.get(cat)||[U(rec.name),...p].map(x=>free.get(x)).find(Boolean)||null;if(d)seen.add(d);
+      return {cat,rec,d,n:[...new Set([U(rec.name),...(d?[d.name,...d.alt].map(U):[])])],p,radio:d?d.name:short(rec.name)}});
+    for(const d of DB)if(!seen.has(d))o.push({cat:d.cat,rec:null,d,n:[d.name,...d.alt].map(U),p:[],radio:d.name});return o;}
+  function search(q,ix){                                      // -> satelit yang cocok; lebih dari satu = belum pasti
+    const u=U(q),k=K(q);if(!k)return [];const c=cat5(u),t=[e=>e.cat===c,e=>e.n.includes(u),e=>e.n.some(x=>K(x)===k),e=>e.p.some(x=>K(x)===k)];
+    if(k.length>1)t.push(e=>e.n.some(x=>K(x).startsWith(k)));if(k.length>2)t.push(e=>e.n.some(x=>K(x).includes(k)));
+    for(const f of t){const a=ix.filter(f),b=a.filter(e=>e.rec);if(a.length)return (b.length?b:a).sort((x,y)=>!!y.d?.modes.length-!!x.d?.modes.length);}return [];}
+  return {WAKE,OPEN,OLD,parseTLE,buildTable,packet,dataPackets,timePacket,parseReply,info,crc32,DB,DEF,cat5,high,short,index,search,J2000,D2};
 })();
-
 </script>
 <script>
 const T={id:{title:'Upload TLE satelit ke radio',sub:'Untuk UV-5RH Pro dengan firmware NUSA REV4W atau lebih baru.',h1:'1. Ambil TLE terbaru',fetch:'Ambil dari aprsid.com',pick:'Buka file TLE',more1:'Alamat lain atau tempel teks TLE',url:'Alamat file TLE',paste:'Teks TLE',use:'Pakai teks ini',
-h2:'2. Satelit yang dikirim',c1:'Satelit',c2:'Umur TLE',c3:'RX / TX (MHz)',c4:'Nada TX',add:'Tambah satelit lain',a1:'Nama atau nomor katalog',a2:'Nama di radio (maks. 7 huruf)',a3:'RX (MHz)',a4:'TX (MHz), kosongkan bila hanya RX',a5:'Nada TX (Hz)',addb:'Tambah',reset:'Kembalikan lima satelit awal',
+h2:'2. Satelit yang dikirim',c1:'Satelit',c2:'Umur TLE',c3:'RX / TX (MHz)',c4:'Nada TX',add:'Tambah satelit lain',a1:'Ketik nama atau nomor katalog',a2:'Nama di radio (maks. 7 huruf)',a3:'RX (MHz)',a4:'TX (MHz)',a5:'Nada TX (Hz)',am:'Mode',addb:'Tambah ke daftar',upd:'Simpan perubahan',addm:'+ Mode',V:'Suara',A:'APRS / data',S:'SSTV',T:'Nada pembuka',src:'Kosongkan TX bila hanya RX. Sumber frekuensi: AMSAT (17 Des 2026), AMSAT-SE, dan SatNOGS DB (CC BY-SA 4.0), diambil 2 Jan 2027. Sebagian satelit hanya aktif menurut jadwal.',reset:'Kembalikan lima satelit awal',
 h3:'3. Posisi cadangan (boleh kosong)',p3:'Dipakai hanya bila GNSS radio belum mendapat posisi.',lat:'Lintang, selatan minus',lon:'Bujur, barat minus',geo:'Pakai lokasi saya',
 h4:'4. Kirim ke radio',s1:'Colok kabel program, nyalakan radio, biarkan di layar utama.',s2:'Klik Hubungkan lalu pilih port kabelnya.',s3:'Klik Upload dan jangan cabut kabel sampai selesai.',clk:'Setel juga jam satelit di radio dari komputer ini',con:'Hubungkan',up:'Upload ke radio',foot:'Perbarui TLE tiap 1 sampai 2 minggu. Channel dan setelan radio tidak disentuh.',other:'English',
 got:(n,m)=>`${n} satelit terbaca, ${m} dari daftar di bawah ditemukan.`,none:'Tidak ada TLE yang sah di data itu.',load:'Mengambil TLE...',cors:'Tidak bisa diambil langsung dari halaman ini. Unduh file TLE-nya lalu klik "Buka file TLE", atau taruh halaman ini di server yang sama dengan file TLE.',day:d=>d<1?'< 1 hari':Math.round(d)+' hari',miss:'tidak ada di TLE',del:'Hapus',rxo:'hanya RX',
-nos:'Peramban ini tidak mendukung kabel serial. Pakai Chrome atau Edge di komputer.',opening:'Membuka port...',noans:'Radio tidak menjawab. Tutup CPS, pastikan radio menyala di layar utama, lalu cabut dan colok lagi kabelnya.',noopen:'Radio sudah bangun, tetapi sesi upload tidak terbuka. Matikan dan nyalakan radio, lalu coba lagi.',oldfw:'Kabel sudah benar, tetapi firmware di radio belum bisa menerima TLE lewat kabel. Flash NUSA REV4W atau lebih baru dulu.',inuse:'Port sedang dipakai program lain. Tutup CPS atau program flash, lalu coba lagi.',needtle1:'Sekarang ambil TLE di langkah 1, lalu klik Upload.',conn:i=>`Radio terhubung. Isi sekarang: ${i.n} satelit, TLE ${i.date.toISOString().slice(0,10)}${i.uploaded?'':' (bawaan firmware)'}.`,sending:'Mengirim...',saving:'Menyimpan di radio...',done:(n,d)=>`Selesai. ${n} satelit tersimpan dan sudah dicek ulang, TLE ${d}. Buka Menu > Satellite di radio.`,older:'Tersimpan, tetapi TLE ini lebih tua dari bawaan firmware, jadi radio tetap memakai bawaannya.',fail:m=>'Gagal: '+m.replace(/\.$/,'')+'. Radio hanya memakai tabel yang utuh, jadi aman dicoba lagi.',posbad:'Posisi tidak sah. Contoh: -2.5333 dan 140.7000',geobad:'Lokasi tidak bisa dibaca. Isi manual.',addbad:'Isi nama satelit yang ada di TLE dan frekuensi RX 136-174 atau 400-480 MHz.',full:'Maksimum 31 satelit.',needtle:'Ambil TLE dulu.'},
+nos:'Peramban ini tidak mendukung kabel serial. Pakai Chrome atau Edge di komputer.',opening:'Membuka port...',noans:'Radio tidak menjawab.',seek:(k,n,p)=>`Mencari radio lewat ${p}, percobaan ${k} dari ${n}. Sambil menunggu, tekan colokan kabel di radio sampai masuk penuh.`,diag:(p,n,h)=>`Port: ${p}. Diterima dari radio: ${n} byte${h?' ('+h+')':''}.`,d0:'Port terbuka, tetapi tidak ada balasan sama sekali. Cabut USB kabel dari komputer, tunggu 5 detik, colok lagi, lalu coba lagi. Bila tetap gagal, periksa colokan di radio dan tutup CPS.',dx:'Radio mengirim sesuatu, tetapi bukan balasan yang dikenal. Kirim foto pesan ini.',dbt:'Ini bukan port kabel USB. Klik Hubungkan lagi dan pilih port USB kabel program.',nousb:'port tanpa USB',noopen:'Radio sudah bangun, tetapi sesi upload tidak terbuka. Matikan dan nyalakan radio, lalu coba lagi.',oldfw:'Kabel sudah benar, tetapi firmware di radio belum bisa menerima TLE lewat kabel. Flash NUSA REV4W atau lebih baru dulu.',inuse:'Port sedang dipakai program lain. Tutup CPS atau program flash, lalu coba lagi.',needtle1:'Sekarang ambil TLE di langkah 1, lalu klik Upload.',conn:i=>`Radio terhubung. Isi sekarang: ${i.n} satelit, TLE ${i.date.toISOString().slice(0,10)}${i.uploaded?'':' (bawaan firmware)'}.`,sending:'Mengirim...',saving:'Menyimpan di radio...',done:(n,d)=>`Selesai. ${n} satelit tersimpan dan sudah dicek ulang, TLE ${d}. Buka Menu > Satellite di radio.`,older:'Tersimpan, tetapi TLE ini lebih tua dari bawaan firmware, jadi radio tetap memakai bawaannya.',fail:m=>'Gagal: '+m.replace(/\.$/,'')+'. Radio hanya memakai tabel yang utuh, jadi aman dicoba lagi.',posbad:'Posisi tidak sah. Contoh: -2.5333 dan 140.7000',geobad:'Lokasi tidak bisa dibaca. Isi manual.',hit:(n,c)=>`Ketemu: ${n}, nomor ${c}.`,hitf:'Nama di radio dan frekuensinya sudah terisi, boleh diubah.',hitn:'Frekuensi FM-nya belum ada di daftar, isi sendiri bila tahu. Satelit yang hanya memakai CW, SSB, atau data cepat tidak terdengar di radio FM ini.',hito:'Satelit ini sudah ada di daftar. Ubah di bawah lalu simpan.',notle:n=>`${n} tidak ada di file TLE ini, jadi radio tidak bisa menghitung lintasannya. Coba file TLE lain.`,many:(n,l)=>`${n} satelit cocok: ${l}. Ketik lebih lengkap, pilih dari daftar, atau pakai nomor katalog.`,nosat:'Tidak ada satelit dengan nama atau nomor itu di TLE. Coba nomor katalognya.',noname:'Ketik dulu nama atau nomor satelitnya.',norx:'Isi frekuensi RX.',badf:f=>`${f} MHz di luar jangkauan radio (136-174 dan 400-480 MHz).`,badt:'Nada TX harus 60 sampai 260 Hz, atau kosong.',high:'Orbit satelit ini terlalu tinggi untuk dihitung radio (periode lebih dari 225 menit).',added:n=>`${n} masuk daftar. Klik Upload di langkah 4 agar terkirim ke radio.`,saved:n=>`${n} diperbarui. Klik Upload di langkah 4 agar terkirim ke radio.`,
+n27607:'Bila repeater-nya diam, pancarkan dulu sekitar 2 detik di mode Nada pembuka.',n101101:'Tiap Rabu hanya data FSK, tanpa suara.',n43017:'Jangan memancar saat satelitnya berada di bayangan bumi, karena baterainya lemah.',n101102:'Uplink-nya 29,472 MHz, di luar jangkauan radio ini, jadi hanya RX.',full:'Maksimum 31 satelit.',needtle:'Ambil TLE dulu di langkah 1.'},
 en:{title:'Upload satellite TLEs to the radio',sub:'For UV-5RH Pro with NUSA firmware REV4W or later.',h1:'1. Get the latest TLEs',fetch:'Get from aprsid.com',pick:'Open a TLE file',more1:'Another address, or paste TLE text',url:'TLE file address',paste:'TLE text',use:'Use this text',
-h2:'2. Satellites to send',c1:'Satellite',c2:'TLE age',c3:'RX / TX (MHz)',c4:'TX tone',add:'Add another satellite',a1:'Name or catalog number',a2:'Name on the radio (max. 7 letters)',a3:'RX (MHz)',a4:'TX (MHz), empty for receive only',a5:'TX tone (Hz)',addb:'Add',reset:'Restore the five default satellites',
+h2:'2. Satellites to send',c1:'Satellite',c2:'TLE age',c3:'RX / TX (MHz)',c4:'TX tone',add:'Add another satellite',a1:'Type a name or catalog number',a2:'Name on the radio (max. 7 letters)',a3:'RX (MHz)',a4:'TX (MHz)',a5:'TX tone (Hz)',am:'Mode',addb:'Add to the list',upd:'Save changes',addm:'+ Mode',V:'Voice',A:'APRS / data',S:'SSTV',T:'Arming tone',src:'Leave TX empty for receive only. Frequency sources: AMSAT (17 Dec 2026), AMSAT-SE and SatNOGS DB (CC BY-SA 4.0), taken on 2 Jan 2027. Some satellites are only active on a schedule.',reset:'Restore the five default satellites',
 h3:'3. Fallback position (optional)',p3:'Used only while the radio has no GNSS position.',lat:'Latitude, south negative',lon:'Longitude, west negative',geo:'Use my location',
 h4:'4. Send to the radio',s1:'Plug in the programming cable, switch the radio on, leave it on the main screen.',s2:'Click Connect and choose the cable port.',s3:'Click Upload and keep the cable in until it is done.',clk:'Also set the satellite clock in the radio from this computer',con:'Connect',up:'Upload to radio',foot:'Refresh the TLEs every 1 to 2 weeks. Channels and radio settings are not touched.',other:'Bahasa Indonesia',
 got:(n,m)=>`${n} satellites read, ${m} of the list below found.`,none:'No valid TLE in that data.',load:'Getting TLEs...',cors:'This page cannot fetch it directly. Download the TLE file and click "Open a TLE file", or host this page on the same server as the TLE file.',day:d=>d<1?'< 1 day':Math.round(d)+(Math.round(d)===1?' day':' days'),miss:'not in the TLEs',del:'Remove',rxo:'RX only',
-nos:'This browser has no serial port support. Use Chrome or Edge on a computer.',opening:'Opening the port...',noans:'No answer from the radio. Close the CPS, leave the radio on at its main screen, then unplug and replug the cable.',noopen:'The radio woke up but the upload session did not open. Switch the radio off and on, then try again.',oldfw:'The cable is fine, but the firmware in the radio cannot take TLEs over the cable. Flash NUSA REV4W or later first.',inuse:'Another program is using the port. Close the CPS or the flashing tool, then try again.',needtle1:'Now get the TLEs in step 1, then click Upload.',conn:i=>`Radio connected. Stored now: ${i.n} satellites, TLE ${i.date.toISOString().slice(0,10)}${i.uploaded?'':' (built into the firmware)'}.`,sending:'Sending...',saving:'Saving in the radio...',done:(n,d)=>`Done. ${n} satellites saved and verified, TLE ${d}. Open Menu > Satellite on the radio.`,older:'Saved, but these TLEs are older than the ones in the firmware, so the radio keeps using its own.',fail:m=>'Failed: '+m.replace(/\.$/,'')+'. The radio only uses a complete table, so it is safe to try again.',posbad:'Invalid position. Example: -2.5333 and 140.7000',geobad:'Location not available. Type it in.',addbad:'Enter a satellite that is in the TLEs and an RX frequency of 136-174 or 400-480 MHz.',full:'31 satellites at most.',needtle:'Get the TLEs first.'}};
+nos:'This browser has no serial port support. Use Chrome or Edge on a computer.',opening:'Opening the port...',noans:'No answer from the radio.',seek:(k,n,p)=>`Looking for the radio on ${p}, try ${k} of ${n}. Meanwhile, push the cable plug fully into the radio.`,diag:(p,n,h)=>`Port: ${p}. Received from the radio: ${n} bytes${h?' ('+h+')':''}.`,d0:'The port is open but nothing came back. Unplug the USB cable from the computer, wait 5 seconds, plug it back in and try again. If it still fails, check the plug at the radio and close the CPS.',dx:'The radio sent something, but not a reply this page knows. Please send a photo of this message.',dbt:'This is not a USB cable port. Click Connect again and choose the USB programming cable.',nousb:'non-USB port',noopen:'The radio woke up but the upload session did not open. Switch the radio off and on, then try again.',oldfw:'The cable is fine, but the firmware in the radio cannot take TLEs over the cable. Flash NUSA REV4W or later first.',inuse:'Another program is using the port. Close the CPS or the flashing tool, then try again.',needtle1:'Now get the TLEs in step 1, then click Upload.',conn:i=>`Radio connected. Stored now: ${i.n} satellites, TLE ${i.date.toISOString().slice(0,10)}${i.uploaded?'':' (built into the firmware)'}.`,sending:'Sending...',saving:'Saving in the radio...',done:(n,d)=>`Done. ${n} satellites saved and verified, TLE ${d}. Open Menu > Satellite on the radio.`,older:'Saved, but these TLEs are older than the ones in the firmware, so the radio keeps using its own.',fail:m=>'Failed: '+m.replace(/\.$/,'')+'. The radio only uses a complete table, so it is safe to try again.',posbad:'Invalid position. Example: -2.5333 and 140.7000',geobad:'Location not available. Type it in.',hit:(n,c)=>`Found: ${n}, number ${c}.`,hitf:'The radio name and frequencies are filled in; you can change them.',hitn:'No FM frequency in the list yet, so type it in if you know it. Satellites that only use CW, SSB or fast data cannot be heard on this FM radio.',hito:'This satellite is already in your list. Change it below, then save.',notle:n=>`${n} is not in this TLE file, so the radio cannot calculate its passes. Try another TLE file.`,many:(n,l)=>`${n} satellites match: ${l}. Type more, pick from the list, or use the catalog number.`,nosat:'No satellite with that name or number in the TLEs. Try the catalog number.',noname:'Type a satellite name or number first.',norx:'Enter the RX frequency.',badf:f=>`${f} MHz is outside the radio's range (136-174 and 400-480 MHz).`,badt:'The TX tone must be 60 to 260 Hz, or empty.',high:'This orbit is too high for the radio to calculate (period over 225 minutes).',added:n=>`${n} is in the list. Click Upload in step 4 to send it to the radio.`,saved:n=>`${n} updated. Click Upload in step 4 to send it to the radio.`,
+n27607:'If the repeater is silent, transmit for about 2 seconds in Arming tone mode first.',n101101:'FSK data only on Wednesdays, no voice.',n43017:'Do not transmit while the satellite is in the Earth\'s shadow, its battery is weak.',n101102:'Its uplink is 29.472 MHz, outside this radio\'s range, so receive only.',full:'31 satellites at most.',needtle:'Get the TLEs in step 1 first.'}};
 const $=i=>document.getElementById(i),mem={get(k){try{return localStorage.getItem('nusatle_'+k)}catch{return null}},set(k,v){try{localStorage.setItem('nusatle_'+k,v)}catch{}}};
+let ix=NSAT.index(new Map()),hit=null,own={name:false,modes:false};
 let L=mem.get('lang')||(/^(id|ms|jv|su)\b/i.test(navigator.language||'')?'id':'en'),tle=new Map(),sats,port=null,rx=[],rd=null,busy=false,info=null;
 try{sats=JSON.parse(mem.get('sats'))||null}catch{} if(!Array.isArray(sats)||!sats.length)sats=structuredClone(NSAT.DEF);
 const t=(k,...a)=>{const v=T[L][k];return typeof v==='function'?v(...a):v},say=(id,m,c='')=>{$(id).textContent=m;$(id).className='st '+c};
 const fq=x=>x?x.toFixed(3):'';
 function paint(){document.documentElement.lang=L;document.title='NUSA UV-5RH: '+t('title');document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('lang').textContent=t('other');
-  const now=(Date.now()-NSAT.J2000)/NSAT.D2;$('rows').replaceChildren(...sats.map((s,i)=>{const r=document.createElement('tr'),k=tle.get(s.cat),c=(v,cl)=>{const d=document.createElement('td');d.style.whiteSpace='pre-line';d.textContent=v;if(cl)d.className=cl;r.append(d);return d};
-    c(s.name+'\n'+s.cat);c(k?t('day',Math.max(0,now-k.epoch)):tle.size?t('miss'):'-',k?(now-k.epoch>14?'bad n':'n'):tle.size?'bad':'dim');c(s.modes.map(m=>fq(m.rx)+' / '+(m.tx?fq(m.tx):t('rxo'))).join('\n'),'n');c(s.modes.map(m=>m.tt?m.tt.toFixed(1):'-').join('\n'),'n');
-    const b=document.createElement('button');b.className='s';b.textContent=t('del');b.onclick=()=>{sats.splice(i,1);keep()};c('').append(b);return r}));
-  $('names').replaceChildren(...[...tle].slice(0,4000).map(([c,v])=>{const o=document.createElement('option');o.value=v.name;o.label=String(c);return o}));
-  $('up').disabled=busy||!dev||!info||!sats.some(s=>tle.has(s.cat));$('con').disabled=busy;}
+  const now=(Date.now()-NSAT.J2000)/NSAT.D2;$('rows').replaceChildren(...sats.map((s,i)=>{const r=document.createElement('tr'),k=tle.get(s.cat),c=(v,cl)=>{const d=document.createElement('td');d.style.whiteSpace='pre';d.textContent=v;if(cl)d.className=cl;r.append(d);return d};
+    c(s.name+'\n'+s.cat);c(k?t('day',Math.max(0,now-k.epoch)):tle.size?t('miss'):'-',k?(now-k.epoch>14?'bad n':'n'):tle.size?'bad':'dim');c(s.modes.map(m=>t(m.t)+' '+fq(m.rx)+' / '+(m.tx?fq(m.tx):t('rxo'))).join('\n'),'n');c(s.modes.map(m=>m.tt?m.tt.toFixed(1):'-').join('\n'),'n');
+    const b=document.createElement('button');b.className='s';b.textContent=t('del');b.onclick=()=>{sats.splice(i,1);keep();look()};c('').append(b);return r}));
+  $('up').disabled=busy||!dev||!info||!sats.some(s=>tle.has(s.cat));$('con').disabled=busy;btn();}
 function keep(){mem.set('sats',JSON.stringify(sats));paint()}
-function load(txt){const m=NSAT.parseTLE(txt);if(!m.size){say('st1',t('none'),'bad');return}tle=m;say('st1',t('got',m.size,sats.filter(s=>m.has(s.cat)).length),'ok');paint()}
-$('lang').onclick=()=>{L=L==='id'?'en':'id';mem.set('lang',L);['st1','st2','st3','st4'].forEach(i=>$(i).textContent='');paint()};
+function load(txt){const m=NSAT.parseTLE(txt);if(!m.size){say('st1',t('none'),'bad');return}tle=m;ix=NSAT.index(m);names();look();say('st1',t('got',m.size,sats.filter(s=>m.has(s.cat)).length),'ok');paint()}
+$('lang').onclick=()=>{L=L==='id'?'en':'id';mem.set('lang',L);['st1','st2','st3','st4'].forEach(i=>$(i).textContent='');paint();draw(read());look()};
 $('fetch').onclick=async()=>{say('st1',t('load'));try{const r=await fetch($('url').value.trim(),{cache:'no-store'});if(!r.ok)throw 0;load(await r.text())}catch{say('st1',t('cors'),'bad')}};
 $('pick').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(f)load(await f.text());e.target.value=''};$('use').onclick=()=>load($('txt').value);
-$('reset').onclick=()=>{sats=structuredClone(NSAT.DEF);keep()};
-$('aname').onchange=()=>{const q=find($('aname').value);if(q&&!$('alab').value)$('alab').value=q[1].name.replace(/\s*\(.*/,'').slice(0,7)};
-const num=i=>{const v=$(i).value.trim().replace(',','.');return v===''?0:Number(v)},band=f=>(f>=136&&f<=174)||(f>=400&&f<=480);
-function find(q){q=q.trim().toUpperCase();if(!q)return null;for(const e of tle)if(String(e[0])===q||e[1].name.toUpperCase()===q)return e;for(const e of tle)if(e[1].name.toUpperCase().includes(q))return e;return null}
-$('addb').onclick=()=>{if(!tle.size){$('st2').textContent=t('needtle');return}const q=find($('aname').value),r=num('arx'),x=num('atx'),n=num('att');
-  if(!q||!band(r)||(x&&!band(x))||!(n>=0&&n<300)){$('st2').textContent=t('addbad');return}if(sats.length>=31){$('st2').textContent=t('full');return}
-  const nm=($('alab').value.trim()||q[1].name).replace(/[^\x20-\x7e]/g,'').slice(0,7),old=sats.find(s=>s.cat===q[0]),m={t:'V',rx:r,tx:x||0,tt:n||0};if(old&&old.modes.length<3)old.modes.push(m);else if(old)old.modes[2]=m;else sats.push({name:nm,cat:q[0],modes:[m]});
-  ['aname','alab','arx','atx','att'].forEach(i=>$(i).value='');$('st2').textContent='';keep()};
+$('reset').onclick=()=>{sats=structuredClone(NSAT.DEF);keep();look()};
+/* tambah satelit: nama/nomor -> nama di radio, frekuensi, dan nada terisi sendiri */
+const band=f=>(f>=136&&f<=174)||(f>=400&&f<=480),title=e=>{let o=e.rec?.name||'';if(e.d?.alt[0]&&/^(OBJECT .*)?$/.test(o))o=e.d.alt[0];o=o.toUpperCase().startsWith(e.radio+' (')?o.slice(e.radio.length+2,-1):o.replace(/ *\((.*)\)$/,', $1');return e.radio+(o&&o.toUpperCase()!==e.radio?' ('+o+')':'')};
+function names(){const n=new Map();for(const e of ix)for(const x of [e.radio,e.rec?.name])if(x)n.set(x,(n.get(x)||new Set).add(e));const one=x=>n.get(x).size===1;
+  $('names').replaceChildren(...ix.filter(e=>e.rec||!tle.size).sort((a,b)=>!!b.d?.modes.length-!!a.d?.modes.length).map(e=>{const o=document.createElement('option'),v=e.d&&one(e.radio)?e.radio:e.rec&&one(e.rec.name)?e.rec.name:String(e.cat);o.value=v;o.label=[...new Set([e.radio,e.rec?.name,...(e.d?.alt.slice(0,2)||[]),String(e.cat)])].filter(x=>x&&x!==v).join(' · ');return o}));}
+function read(){return [...$('modes').children].map(r=>{const v=k=>r.querySelector('.'+k).value.trim();return {t:v('k'),rx:v('rx'),tx:v('tx'),tt:v('tt')}})}
+function draw(ms){if(!ms.length)ms=[{t:'V'}];$('modes').replaceChildren(...ms.map((m,i)=>{const r=document.createElement('div');r.className='row m';const fld=(k,lab,el)=>{const l=document.createElement('label'),p=document.createElement('span');l.className='f';p.textContent=t(lab);el.classList.add(k);el.oninput=()=>{own.modes=true;$('st2').textContent=''};l.append(p,el);r.append(l)};
+    const k=document.createElement('select');for(const c of 'VAST'){const o=document.createElement('option');o.value=c;o.textContent=t(c);k.append(o)}k.value=m.t;fld('k','am',k);
+    for(const [c,lab,v,ph] of [['rx','a3',m.rx,'436.795'],['tx','a4',m.tx,'-'],['tt','a5',m.tt,'-']]){const e=document.createElement('input');e.inputMode='decimal';e.autocomplete='off';e.placeholder=ph;e.value=typeof v==='number'?(v?v.toFixed(c==='tt'?1:3):''):v||'';fld(c,lab,e)}
+    if(ms.length>1){const b=document.createElement('button');b.className='s';b.textContent=t('del');b.onclick=()=>{const a=read();a.splice(i,1);own.modes=true;draw(a)};r.append(b)}return r}));$('addm').disabled=ms.length>=3}
+const btn=()=>$('addb').textContent=t(hit&&sats.some(s=>s.cat===hit.cat)?'upd':'addb');
+function look(){                                            // dipanggil tiap ketikan
+  const q=$('aname').value,a=NSAT.search(q,ix),e=a.length===1?a[0]:null;$('st2').textContent='';
+  if(!e||!hit||hit.cat!==e.cat){if(hit)own={name:false,modes:false};if(!own.name)$('alab').value='';if(!own.modes)draw([]);hit=e}   // satelit berganti: isian lama dibuang, ketikan sebelum ketemu dipertahankan
+  if(q.trim().length<2)say('hit','');else if(!a.length)say('hit',t(tle.size?'nosat':'needtle'),'bad');else if(!e)say('hit',t('many',a.length,a.slice(0,8).map(x=>x.d&&a.filter(y=>y.radio===x.radio).length<2?x.radio:!x.rec||x.rec.name.toUpperCase()===q.trim().toUpperCase()||a.filter(y=>y.rec?.name===x.rec.name).length>1?String(x.cat):x.rec.name).join(', ')+(a.length>8?' …':'')));
+  else{const old=sats.find(s=>s.cat===e.cat),ms=old?old.modes:e.d?.modes||[];if(!own.name)$('alab').value=old?old.name:e.radio;if(!own.modes)draw(ms);
+    const no=!e.rec&&tle.size,k='n'+e.cat,hi=e.rec&&NSAT.high(e.rec);say('hit',no?t('notle',title(e)):[t('hit',title(e),e.cat),hi?t('high'):old?t('hito'):own.modes?'':ms.length?t('hitf'):t('hitn'),!hi&&T[L][k]?t(k):'',tle.size?'':t('needtle')].filter(Boolean).join(' '),no||hi?'bad':ms.length?'ok':'')}
+  btn()}
+$('aname').oninput=look;$('alab').oninput=()=>{own.name=$('alab').value!=='';$('st2').textContent=''};
+$('addm').onclick=()=>{const a=read();if(a.length<3){own.modes=true;draw([...a,{t:'V'}])}};
+$('addb').onclick=()=>{const no=(k,...a)=>say('st2',t(k,...a),'bad');look();if(!$('aname').value.trim())return no('noname');if(!tle.size)return no('needtle');if(!hit){$('st2').textContent='';$('aname').focus();return}if(!hit.rec)return no('notle',title(hit));if(NSAT.high(hit.rec))return no('high');
+  const n=v=>v===''||v==='-'?0:Number(v.replace(',','.')),ms=[];for(const r of read()){const m={t:r.t,rx:n(r.rx)},x=n(r.tx),k=n(r.tt);if(!r.rx&&(r.tx||r.tt||!ms.length))return no('norx');if(!r.rx)continue;if(!band(m.rx))return no('badf',r.rx);if(x&&!band(x)||x!==x)return no('badf',r.tx);if(k&&!(k>=60&&k<=260)||k!==k)return no('badt');if(x)m.tx=x;if(k)m.tt=k;ms.push(m)}
+  const nm=($('alab').value.trim()||hit.radio).replace(/[^\x20-\x7e]/g,'').slice(0,7).trim()||hit.radio,old=sats.find(s=>s.cat===hit.cat);if(!old&&sats.length>=31)return no('full');
+  if(old){old.name=nm;old.modes=ms}else sats.push({name:nm,cat:hit.cat,modes:ms});hit=null;own={name:false,modes:false};$('aname').value='';look();keep();say('st2',t(old?'saved':'added',nm),'ok')};
 $('lat').value=mem.get('lat')||'';$('lon').value=mem.get('lon')||'';
 function pos(){const a=$('lat').value.trim().replace(',','.'),o=$('lon').value.trim().replace(',','.');if(!a&&!o)return null;const p={lat:Number(a),lon:Number(o)};if(!a||!o||!(Math.abs(p.lat)<=90)||!(Math.abs(p.lon)<=180))throw new Error(t('posbad'));mem.set('lat',a);mem.set('lon',o);return p}
 $('geo').onclick=()=>{$('st3').textContent='';const no=()=>$('st3').textContent=t('geobad');if(!navigator.geolocation)return no();navigator.geolocation.getCurrentPosition(p=>{$('lat').value=p.coords.latitude.toFixed(4);$('lon').value=p.coords.longitude.toFixed(4)},no,{timeout:15000})};
 /* kabel */
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function pump(){while(port&&port.readable){const r=port.readable.getReader();rd=r;try{for(;;){const{value,done}=await r.read();if(done)break;rx.push(...value)}}catch{}finally{r.releaseLock()}if(!port||port._stop)break;await wait(20)}}
+async function pump(){while(port&&port.readable){const r=port.readable.getReader();rd=r;try{for(;;){const{value,done}=await r.read();if(done)break;rx.push(...value);seen+=value.length;tail=[...tail,...value].slice(-12)}}catch{}finally{r.releaseLock()}if(!port||port._stop)break;await wait(20)}}
 async function put(b){const w=port.writable.getWriter();try{await w.write(b)}finally{w.releaseLock()}}
 async function until(f,ms){const end=Date.now()+ms;for(;;){const a=f();if(a)return a;if(Date.now()>=end)return null;await wait(5)}}
 async function cmd(p,ms=1200,tries=3){let a=null;for(let k=0;k<tries;k++){rx=[];await put(p);a=await until(()=>NSAT.parseReply(rx),ms);if(a&&!(a.c==='E'&&a.d[0]===0x58))return a}return a}
 async function close(){const p=port;port=null;if(p){p._stop=true;try{await rd?.cancel()}catch{}await wait(30);try{await p.close()}catch{}}}
 async function open(p,baud){await close();p._stop=false;await p.open({baudRate:baud,bufferSize:4096});try{await p.setSignals({dataTerminalReady:true,requestToSend:true})}catch{}port=p;pump();await wait(120)}
 /* bangunkan port kabel radio lalu buka sesi; kembali: info radio */
-async function link(p){let heard=0,old=false;
-  for(const baud of [115200,115200,115200,113600,113600]){await open(p,baud);let a=null;for(let k=0;k<4&&!a;k++){rx=[];await put(NSAT.WAKE);a=await until(()=>rx.includes(0x41),350)}if(a)heard++;await wait(30);rx=[];await put(NSAT.OPEN);
+const CHIP={'1a86:7523':'CH340','1a86:5523':'CH341','1a86:55d3':'CH343','1a86:55d4':'CH9102','067b:2303':'Prolific PL2303','067b:23a3':'Prolific PL2303','067b:23c3':'Prolific PL2303','0403:6001':'FTDI FT232','0403:6015':'FTDI FT231X','10c4:ea60':'CP210x'};
+let seen=0,tail=[];
+function pname(p){const i=p.getInfo?.()||{},h=x=>x.toString(16).padStart(4,'0'),k=i.usbVendorId===undefined?'':h(i.usbVendorId)+':'+h(i.usbProductId||0);return k?(CHIP[k]||'USB')+' '+k.toUpperCase():t('nousb')}
+async function link(p){let heard=0,old=false,k=0;const B=[115200,115200,115200,113600,115200,115200,113600,115200],N=pname(p);seen=0;tail=[];
+  for(const baud of B){if(++k>1)say('st4',t('seek',k,B.length,N));await open(p,baud);let a=null;for(let k=0;k<4&&!a;k++){rx=[];await put(NSAT.WAKE);a=await until(()=>rx.includes(0x41),350)}if(a)heard++;await wait(30);rx=[];await put(NSAT.OPEN);
     const r=await until(()=>NSAT.parseReply(rx)||(rx.length===1&&rx[0]===NSAT.OLD&&a?{c:'old'}:null),900);if(r&&r.c==='I')return NSAT.info(r.d);if(r&&r.c==='old'){await wait(40);if(rx.length===1)old=true}
     if(old)break;await wait(1300)}
-  const e=new Error(t(old?'oldfw':heard?'noopen':'noans'));e.plain=true;throw e}
+  const e=new Error(t(old?'oldfw':heard?'noopen':'noans')+(old?'':' '+t('diag',N,seen,tail.map(x=>x.toString(16).padStart(2,'0')).join(' '))+(heard?'':' '+t(N===t('nousb')?'dbt':seen?'dx':'d0'))));e.plain=true;throw e}
 const bye=()=>cmd(NSAT.packet('X'),400,1);
 function oops(e){say('st4',e.plain?e.message:/open|access|busy|use/i.test(e.message||'')&&['NetworkError','InvalidStateError'].includes(e.name)?t('inuse'):t('fail',e.message||e.name),'bad')}
 let dev=null;
@@ -197,7 +333,7 @@ $('up').onclick=async()=>{let p;$('st3').textContent='';try{p=pos()}catch(e){$('
     $('pg').value=1;await bye();const v=new DataView(tab.buffer);say('st4',w.d[0]?t('done',v.getUint16(6,true),new Date(NSAT.J2000+v.getUint32(12,true)*NSAT.D2).toISOString().slice(0,10)):t('older'),w.d[0]?'ok':'bad')}
   catch(e){oops(e)}await close();busy=false;paint()};
 navigator.serial?.addEventListener('disconnect',e=>{if(e.target===dev){dev=null;info=null;close();paint()}});
-paint();if(!('serial'in navigator))say('st4',t('nos'),'bad');
+names();draw([]);paint();if(!('serial'in navigator))say('st4',t('nos'),'bad');
 </script>
 </body>
 </html>
