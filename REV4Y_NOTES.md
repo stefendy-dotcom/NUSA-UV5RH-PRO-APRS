@@ -1,3 +1,5 @@
+> **Firmware files replaced by REV4Z / NUSA UH on 2 January 2027: see `REV4Z_NOTES.md`.** / **File firmware diganti oleh REV4Z / NUSA UH pada 2 Januari 2027: lihat `REV4Z_NOTES.md`.**
+
 ![REV4Y / NUSA UG](https://raw.githubusercontent.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/main/docs/rev4y/rev4y_banner.png)
 
 # REV4Y / NUSA UG: the menu stays open while APRS transmits, easier satellite list

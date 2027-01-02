@@ -2,7 +2,7 @@
 
 # REV4W / NUSA UE: satellite tracking with automatic Doppler, TLE upload, GPS on one page
 
-> **Newer / lebih baru: [REV4Y](https://github.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/releases/tag/REV4Y).** The `NUSA_TLE_Upload.html` in this repository is now the REV4Y page, which also works with REV4W; its checksum is in `REV4Y_NOTES.md`. / `NUSA_TLE_Upload.html` di repo ini sekarang halaman REV4Y, yang juga bisa dipakai dengan REV4W; checksum-nya ada di `REV4Y_NOTES.md`.
+> **Newer / lebih baru: [REV4Z](https://github.com/stefendy-dotcom/NUSA-UV5RH-PRO-APRS/releases/tag/REV4Y).** The `NUSA_TLE_Upload.html` in this repository is now the REV4Y page, which also works with REV4W; its checksum is in `REV4Y_NOTES.md`. / `NUSA_TLE_Upload.html` di repo ini sekarang halaman REV4Y, yang juga bisa dipakai dengan REV4W; checksum-nya ada di `REV4Y_NOTES.md`.
 
 **[English](#english)** · **[Bahasa Indonesia](#bahasa-indonesia)** · **[Notes of REV4T and REV4R / Keterangan REV4T dan REV4R](#rev4t--nusa-ub-see-which-letter-or-symbol-you-are-picking-also-for-board-v2)**
 
