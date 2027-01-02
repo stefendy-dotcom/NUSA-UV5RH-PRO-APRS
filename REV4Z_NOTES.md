@@ -52,7 +52,7 @@ The page works in **Chrome, Edge and Firefox 151 or later** on a computer. It al
 
 Frequencies: [AMSAT](https://www.amsat.org/fm-satellite-frequency-summary/) (17 December 2026), [AMSAT-SE](https://www.amsat.se/satellitstatus/) and [SatNOGS DB](https://db.satnogs.org/) (CC BY-SA 4.0), taken on 2 January 2027.
 
-> **Status: TEST.** **Confirmed on the author's Board V1 radio, with REV4Y:** it runs normally, the menu stays open, and SO-131, added with the new page, shows up in the pass list. **Tested only in an emulator so far:** the channel name that is new in REV4Z. **Not yet confirmed on a radio:** the Board V2 file since REV4Y, and a real satellite contact. Apart from the backlight code and the version text, the Board V2 file is the same as the Board V1 file, and REV4W ran well on the author's Board V2 radio. Reports are very welcome.
+> **Status: TEST.** **Confirmed on the author's Board V1 radio, with REV4Y:** it runs normally, the menu stays open, and SO-131, added with the new page, shows up in the pass list. **Confirmed on the author's radio (photo, 2 January 2027):** the channel name that is new in REV4Z, with a 16-letter name and the channel number in the Zone line. **Not yet confirmed on a radio:** the Board V2 file since REV4Y, and a real satellite contact. Apart from the backlight code and the version text, the Board V2 file is the same as the Board V1 file, and REV4W ran well on the author's Board V2 radio. Reports are very welcome.
 
 ### Good to know
 
@@ -130,7 +130,7 @@ Halaman ini berjalan di **Chrome, Edge, dan Firefox 151 atau lebih baru** di kom
 
 Frekuensi: [AMSAT](https://www.amsat.org/fm-satellite-frequency-summary/) (17 Desember 2026), [AMSAT-SE](https://www.amsat.se/satellitstatus/), dan [SatNOGS DB](https://db.satnogs.org/) (CC BY-SA 4.0), diambil 2 Januari 2027.
 
-> **Status: TEST.** **Sudah dikonfirmasi di radio Board V1 pembuat, dengan REV4Y:** berjalan normal, menu tetap terbuka, dan SO-131 yang ditambahkan lewat halaman baru muncul di daftar lintasan. **Sejauh ini baru diuji di emulator:** nama kanal yang baru di REV4Z. **Belum dikonfirmasi di radio:** file Board V2 sejak REV4Y, dan kontak satelit sungguhan. Selain kode backlight dan tulisan versi, file Board V2 sama dengan file Board V1, dan REV4W sudah berjalan baik di radio Board V2 pembuat. Laporan sangat membantu.
+> **Status: TEST.** **Sudah dikonfirmasi di radio Board V1 pembuat, dengan REV4Y:** berjalan normal, menu tetap terbuka, dan SO-131 yang ditambahkan lewat halaman baru muncul di daftar lintasan. **Sudah dikonfirmasi di radio pembuat (foto, 2 Januari 2027):** nama kanal yang baru di REV4Z, dengan nama 16 huruf dan nomor kanal di baris Zone. **Belum dikonfirmasi di radio:** file Board V2 sejak REV4Y, dan kontak satelit sungguhan. Selain kode backlight dan tulisan versi, file Board V2 sama dengan file Board V1, dan REV4W sudah berjalan baik di radio Board V2 pembuat. Laporan sangat membantu.
 
 ### Perlu diketahui
 

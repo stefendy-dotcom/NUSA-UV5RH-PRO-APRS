@@ -6,7 +6,7 @@ Mulai REV4S ada juga file untuk **Board V2** (tampil sebagai `NUSA UA2`).
 
 | Versi di layar | Nama rilis | Dasar | Status pengujian |
 |---|---|---|---|
-| **NUSA UH** (Board V1) / **NUSA UH2** (Board V2) | **REV4Z** | UG | nama kanal tampil di layar tunggal saat dual monitor dimatikan; emulator, hasil di radio belum dilaporkan |
+| **NUSA UH** (Board V1) / **NUSA UH2** (Board V2) | **REV4Z** | UG | nama kanal tampil di layar tunggal saat dual monitor dimatikan; **di radio: nama kanal terlihat benar (foto)** |
 | **NUSA UG** (Board V1) / **NUSA UG2** (Board V2) | **REV4Y** | UE | menu tetap terbuka saat APRS memancar, halaman TLE baru; **di radio Board V1: berjalan normal, menu tetap terbuka, SO-131 muncul di daftar lintasan**; file V2 belum di-flash |
 | NUSA UF / UF2 | REV4X (tidak dirilis) | UE | build uji penerimaan (gain dan squelch), tidak dilanjutkan; perubahannya tidak ada di UG |
 | **NUSA UE** (Board V1) / **NUSA UE2** (Board V2) | **REV4W** | UD | layar GPS satu halaman, tanda "D" digipeater; **di radio: berjalan di Board V1 dan V2, tanda "D" dan layar GPS terlihat benar di V1 (foto), backlight normal di V2**; kontak satelit belum dicoba |
@@ -54,7 +54,7 @@ Menggantikan file REV4Y di rilis GitHub yang sama (tag tetap `REV4Y`). `NUSA_TLE
 
 **Uji (emulator)**: semua jalur gambar ulang di VFO A dan B (diam, RX, TX, beacon, UP, ketik nomor kanal) benar; 88 layar lain dan 24 layar dual monitor sama persis dengan UG; 368 layar, GPS, digipeater, satelit, PTT, dan upload TLE sama seperti UG di kedua file.
 
-**Batasan**: hasil di radio untuk tampilan nama ini belum dilaporkan. Detail di `REV4Z_NOTES.md`.
+**Di radio**: nama 16 huruf tampil utuh dan nomor kanal ada di baris Zone (foto, 2 Januari 2027). Detail di `REV4Z_NOTES.md`.
 
 ---
 
